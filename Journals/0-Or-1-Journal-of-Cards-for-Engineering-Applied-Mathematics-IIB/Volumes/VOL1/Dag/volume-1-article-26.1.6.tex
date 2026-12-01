@@ -1,0 +1,574 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage{longtable,booktabs}
+\usepackage{multicol}
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+ \usepackage{amsmath}
+ \usepackage{amsfonts}
+ \usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\everymath{\displaystyle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}%%palatino font for text
+\usepackage[euler-digits,euler-hat-accent]{eulervm}%euler for math font
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{ragged2e}%%%%%%%%%%%%%%for \justify
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{graphicx} % Required for including images
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[colorlinks=true]{hyperref}%
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fontspec}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheoremstyle{mystyle}%                % Name
+  {}%                                     % Space above
+  {}%                                     % Space below
+  {\itshape}%                             % Body font
+  {}%                                     % Indent amount
+  {\bf  series}%                            % Theorem head font
+  {.}%                                    % Punctuation after theorem head
+  { }%                                    % Space after theorem head, ' ', or \newline
+  {}%                                     % Theorem head spec (can be left empty, meaning `normal')
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{mystyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{solution}{Solution}
+\newtheorem{conclusion}{Conclusion}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\numberwithin{proposition}{section}
+\numberwithin{example}{section}
+\numberwithin{remark}{section}
+\numberwithin{lemma}{section}
+\numberwithin{corollary}{section}
+\numberwithin{definition}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[shortlabels]{enumitem}
+\usepackage{soul}%%for highlighting texts and equations begin inside $$..\hl{some text here}
+\newcommand{\mathcolorbox}[2]{\colorbox{#1}{$\displaystyle #2$}}%%to highlight math equations which is inside \begin{equation}...\end{equation}
+\usepackage{authblk}
+\title{\href{https://0weyim1.github.io/0-Or-1-Journal-of-Cards/Journals/0-Or-1-Journal-of-Cards-for-Engineering-Applied-Mathematics-IIB/Volumes/VOL1/Dag/volume-1-article-26.1.6.html}{\small Received: March 10, 2026; Accepted: October 10, 2026; Published: December 01, 2026}\\[8ex]
+{\large Engineering Applied Mathematics IIB for Three Players with Six Number of Jester Cards on Differential Calculus of Function of Several Variables--\href{https://play.0-or-1-games.workers.dev/0-Or-1-Games-for-Engineering-Studies/0-Or-1-Games-for-Engineering-Applied-Mathematics-IIB/0O1GFEAMIIB}{Level 6}}
+}
+\author[$~$]{\small Dagnachew Jenber}
+%\author[3,$*$]{Habtu Zegeye}
+%\author[1]{Mollalgn Haile Takele}
+%\author[4]{Abebe Regassa Tufa}
+% \affil[1]{ Department of Mathematics, Bahir Dar University, Bahir Dar, Ethiopia.}
+\affil[$~$]{Department of Mathematics, Addis Ababa Science and Technology University, Addis Ababa, Ethiopia.}
+%\affil[3]{Department of Mathematics, Botswana International University of Science and Technology, Private Bag 16, Palapye, Botswana.}
+%\affil[4]{Department of Mathematics, University of Botswana, Private Bag 00704 Gaborone, Botswana.}
+% \affil[$*$]{Corresponding author: Dagnachew Jenber, dagnachew.Jenber@aastu.edu.et}
+%\date{}                     %% if you don't need date to appear
+\setcounter{Maxaffil}{0}
+\renewcommand\Affilfont{\itshape\small}
+\usepackage{xhfill}
+\setlength{\parindent}{0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[backend=bibtex,maxnames=1000,minnames=10,maxalphanames=1000,
+minalphanames=10,style=numeric,sorting=anyt,firstinits=true]{biblatex}
+\DeclareNameAlias{default}{last-first}
+\addbibresource{volume-1-article-26.1.6.bib}
+\renewbibmacro{in:}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+\usepackage{geometry}
+\usepackage{graphicx}
+\makeatletter         
+\def\@maketitle{
+\raggedright
+%\setlength{\columnseprule}{-10cm} % Adds a vertical rule between columns
+
+\begin{center}
+{\large \bfseries \sffamily \@title }\\[1.5ex]
+{  \@author}\\[8ex]
+\end{center}}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\makeatletter
+\makeatletter
+\renewcommand\tableofcontents{%
+  \null\hfill{\bf  \Large\contentsname}\hfill\null\par
+  \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}%
+  \@starttoc{toc}%
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{hyperref}% http://ctan.org/pkg/hyperref
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+\fontfamily{kpfonts}
+\hypersetup{
+  colorlinks,
+  citecolor=red,
+  linkcolor=red,
+  urlcolor=blue}
+
+  \hypersetup{
+  citebordercolor=red,
+  filebordercolor=red,
+  linkbordercolor=blue
+}
+\centering
+{\bf   Abstract}
+\justify
+This work presents 24 number of cards from applied mathematics IIB degree level mainly focused on differential calculus of function of several variables.   The jester cards are A, B, C, D, E and F.
+%\justify
+\renewcommand{\thefootnote}{}%remove numbering for the footnote
+\footnotetext{\scriptsize \textcopyright\ The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modiﬁed the licensed material. You do not have permission under this licence to share adapted material derived
+from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visit \url{https://creativecommons.org/licenses/by-nc-nd/4.0/}.}
+\renewcommand{\thefootnote}{\arabic{footnote}}%%restore default numbering for future footnotes
+
+
+\section{Introduction}
+\label{S:2}
+At present, the decline in the reading community has reached a worrisome level. For many reasons, people have stopped sitting down and reading. For instance, wasting time on useless social media and in trivial places are among the many minor reasons. In 2025, Jenber proposed a solution to this through a major share company established under the title "Zero or One Trading Share Company." This share company believes that the problem mentioned above can be solved in the following ways. We found the solution included in this writing to be convincing (for more information, see the foundation document of 0 or 1 game \cite{ZOOTSC}). The solution presented by this share company is briefly summarized below:
+\begin{enumerate}\item[(1)] Making reading or studying entertaining, profitable, and rewarding. One of the methods for studying or acquiring new knowledge is understanding things by associating them with their equivalents. For example, an English word has many synonyms. Trying to memorize them by associating them is considered one of the best methods. However, to make this exercise unforgettable, doing it in the form of a game while having fun and discussing in groups makes it preferable.There are scientific studies conducted around studying English vocabulary by preparing cards (for example, see \cite{aslan2011teaching,azabdaftari2012comparing,bryson2012using,kosim2013improving,nikoopour2014vocabulary,nugroho2012improving,saputri2017improving,senzaki2017reinventing,sitompul2013teaching,wahyuni2014flashcards}).
+\item[(2)] Understanding things by associating them according to their types stimulates thinking, makes one inquisitive, sparks discussions with friends, and even drives one to search for reference books. And when done this way, it takes a much longer time to forget that thing.
+\item[(3)] Furthermore, if this association is done enjoyably in the form of a game with friends, and if a bonus/reward is given to the winner to encourage knowledge and learning, the game will become popular.
+\item[(4)] Developing various types of entertaining games to execute the solutions mentioned in 1-3 above.
+\end{enumerate}
+In this paper, we have prepared cards for the 0 or 1 game. We have briefly described the number of cards as follows. Let the number of jester cards be $6$ and the number of players be $k = 3$. Therefore, the total number of cards, $n = 8 \times 3 + 6 = 30$. Thus, including the jester cards, there are a total of $30$ cards. The player cards will be $30 - 6 = 24$ cards; $24$ is a multiple of $8$ (for more information, see the 0 or 1 game foundation document \cite{ZOOTSC}). The jester cards are A, B, C, D, E and F.
+\section{Preliminary}
+\label{S:2}
+Many engineering systems depend on more than one independent
+variable. For example, temperature may depend on spatial coordinates,
+electric potential may vary with position, and mechanical stress may
+depend on several geometric and physical parameters. Differential
+calculus of functions of several variables provides mathematical tools
+for describing and analyzing such systems.
+
+The following concepts introduce the main ideas of differential
+calculus of functions of several variables, with examples related
+to engineering applications. The discussion follows the multivariable
+calculus material in \cite{openstax2016}.
+
+\subsection{Functions of Several Variables, Domains, Ranges, and Graphs}
+{\bf  Function of several variables:} A function of two variables assigns exactly one real number $z$ to each admissible ordered pair $(x,y)$:
+\[
+z=f(x,y).
+\]
+The \emph{domain} is the set of admissible input pairs, and the \emph{range} is the set of output values attained. Its graph is
+\[
+\{(x,y,z)\in\mathbb{R}^3:z=f(x,y)\}.
+\]
+{\bf  Engineering example:} Suppose a component's height is
+\[
+h(x,y)=12-x^2-2y^2.
+\]
+Since $x^2,y^2\geq0$, the maximum height is $12$, attained at $(0,0)$. If the domain is all of $\mathbb{R}^2$, its range is $(-\infty,12]$.
+
+{\bf  Level curve:} A level curve corresponding to a constant $c$ is defined by $f(x,y)=c$. For example, if
+\[
+T(x,y)=100-x^2-y^2,
+\]
+the level curve $T=84$ is $x^2+y^2=16$, a circle of radius $4$. Such curves represent locations with equal temperature, pressure, elevation, or potential. A collection of level curves is a contour map. A \emph{vertical trace} is obtained by fixing one independent variable and examining the resulting cross-section \cite[Sec.~4.1]{openstax2021}.
+
+\subsection{Limits and Continuity}
+{\bf  Limit:} We write
+\[
+\lim_{(x,y)\to(a,b)}f(x,y)=L
+\]
+when $f(x,y)$ approaches $L$ as $(x,y)$ approaches $(a,b)$, independently of the path.
+
+{\bf  Continuity:} A function $f$ is continuous at $(a,b)$ if (i) $f(a,b)$ is defined, (ii) the limit exists, and (iii) the limit equals $f(a,b)$.
+
+{\bf  Engineering example.} Consider
+\[
+S(x,y)=\frac{x^2+y^2+1}{x^2+y^2+2}.
+\]
+The denominator is at least $2$, so it never vanishes. As a quotient of continuous functions with nonzero denominator, $S$ is continuous throughout $\mathbb{R}^2$ \cite[Sec.~4.2]{openstax2021}.
+
+\subsection{Partial Derivatives and Their Physical Interpretation}
+{\bf  First-order partial derivatives:} For $z=f(x,y)$,
+\[
+f_x=\frac{\partial f}{\partial x},\qquad
+f_y=\frac{\partial f}{\partial y}.
+\]
+To calculate $f_x$, hold $y$ constant; to calculate $f_y$, hold $x$ constant.
+
+{\bf  Engineering example:} If a system response is $R(x,y)=3x+2y$, then $R_x=3$ and $R_y=2$. With $y$ fixed, a one-unit increase in $x$ increases the response by three units.
+
+{\bf  Higher-order partial derivatives:} Examples include
+\[
+f_{xx}=\frac{\partial^2f}{\partial x^2},\quad
+f_{yy}=\frac{\partial^2f}{\partial y^2},
+\]
+and mixed partials
+\[
+f_{xy}=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right),
+\quad
+f_{yx}=\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right).
+\]
+If the mixed partial derivatives are continuous near a point, Clairaut's theorem gives $f_{xy}=f_{yx}$. For $C(x,y)=x^2y$, we have $C_x=2xy$ and $C_{xx}=2y$ \cite[Secs.~4.3--4.4]{openstax2021}.
+
+\subsection{Tangent Lines and Tangent Planes}
+Fixing $y=b$ on $z=f(x,y)$ gives the vertical trace $z=f(x,b)$. Its tangent line at $x=a$ is
+\[
+z=f(a,b)+f_x(a,b)(x-a).
+\]
+If $f$ is differentiable at $(a,b)$, the tangent plane is
+\[
+z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+\]
+{\bf  Engineering example.} For $z=x^2+y^2$, at $(1,2)$ we have $f=5$, $f_x=2$, and $f_y=4$. Thus the tangent plane is
+\[
+z=5+2(x-1)+4(y-2)=2x+4y-5.
+\]
+It is a local planar approximation to the surface \cite[Sec.~4.5]{openstax2021}.
+
+\subsection{Directional Derivatives and the Gradient}
+For a unit vector $\mathbf u=(u_1,u_2)$, the directional derivative is
+\[
+D_{\mathbf u}f(x,y)=f_x(x,y)u_1+f_y(x,y)u_2.
+\]
+If $\mathbf v=(a,b)\ne\mathbf0$, its unit vector is
+\[
+\mathbf u=\frac{\mathbf v}{\|\mathbf v\|}
+=\frac{(a,b)}{\sqrt{a^2+b^2}}.
+\]
+The gradient is
+\[
+\nabla f(x,y)=(f_x(x,y),f_y(x,y)).
+\]
+Where nonzero, it points in the direction of greatest increase; its magnitude is the maximum directional derivative. It is perpendicular to a regular level curve.
+
+{\bf  Engineering example:} For a temperature field $T(x,y)$ over a metal plate, $\nabla T$ points in the direction of most rapid temperature increase. A tangent direction to an isotherm has zero first-order temperature change \cite[Sec.~4.6]{openstax2021}.
+
+\subsection{Total Differentials and Linear Approximation}
+For a differentiable $z=f(x,y)$, the total differential is
+\[
+dz=f_x(x,y)\,dx+f_y(x,y)\,dy.
+\]
+For small changes, $\Delta z\approx dz$. The linearization near $(a,b)$ is
+\[
+L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+\]
+{\bf  Engineering example.} The area of a rectangular plate is $A(x,y)=xy$. Hence
+\[
+dA=y\,dx+x\,dy,
+\]
+which estimates the change in area due to small measurement errors in its dimensions \cite[Sec.~4.5]{openstax2021}.
+
+\subsection{The Chain Rule and Implicit Differentiation}
+If $z=f(x,y)$, $x=x(t)$, and $y=y(t)$, then
+\[
+\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}.
+\]
+This combines the effects of changing dependent variables. For example, it can describe the rate at which a moving object experiences temperature changes as its position changes.
+
+If a curve is given implicitly by $F(x,y)=0$ and $F_y\ne0$, then locally
+\[
+\frac{dy}{dx}=-\frac{F_x}{F_y}.
+\]
+This gives the slope of a curve defined by a geometric or engineering constraint \cite[Sec.~4.7]{openstax2021}.
+
+\subsection{Relative Extrema and the Second-Derivative Test}
+A critical point of a differentiable function occurs where
+\[
+f_x=0,\qquad f_y=0.
+\]
+Define
+\[
+D=f_{xx}f_{yy}-(f_{xy})^2.
+\]
+At a critical point: if $D>0$ and $f_{xx}>0$, there is a local minimum; if $D>0$ and $f_{xx}<0$, there is a local maximum; if $D<0$, there is a saddle point; and if $D=0$, the test is inconclusive.
+
+{\bf  Engineering example.} A cost function $C(x,y)$ may model deviation from a target design. A local minimum identifies a design for which nearby changes cannot lower the cost \cite[Sec.~4.7]{openstax2021}.
+
+\subsection{Absolute Extrema on a Given Set}
+The Extreme Value Theorem states that a continuous real-valued function on a nonempty compact subset of $\mathbb{R}^2$ (in particular, a closed and bounded region) attains both an absolute maximum and an absolute minimum. To find absolute extrema on a region, examine interior critical points, the boundary, and included corners or endpoints.
+
+{\bf  Engineering example:} Material cost may be minimized subject to permitted dimensions. The optimal design must be sought over the entire feasible region, including its boundary \cite[Sec.~4.7]{openstax2021}.
+
+\subsection{Constrained Optimization and Lagrange Multipliers}
+For an objective $f(x,y)$ subject to $g(x,y)=c$, the Lagrange multiplier equations are
+\[
+\nabla f=\lambda\nabla g,\qquad g(x,y)=c.
+\]
+At a regular constrained extremum, the gradients are parallel and the objective and constraint level curves are tangent.
+
+{\bf  Engineering example:} To maximize production $P(x,y)=xy$ subject to a resource constraint $x+y=10$, the constraint prevents both inputs from increasing without limit. The optimization identifies the best feasible combination \cite[Sec.~4.8]{openstax2021}.
+
+\section{Jester and Player Cards}
+\label{S:3}
+\subsection{Instructions}
+
+Each question has six answer choices, labelled
+A, B, C, D, E, and F. Exactly one choice is correct
+for each question, and the other five are incorrect.
+
+During each play, a student selects one answer choice.
+A correct selection earns a score of $1$, while an
+incorrect selection earns a score of $0$.
+
+
+\subsection{Jester Cards}
+
+The jester cards contain the texts A, B, C, D, E and F.
+
+\subsection{Player Cards}
+
+\begin{enumerate}[label={\bf  Question \arabic*.},leftmargin=*]
+\item {\bf  Domain of a logarithmic model.} A sensor is modeled by
+$S(x,y)=\ln(25-x^2-4y^2)$. Which condition describes its real-valued domain?
+\begin{enumerate}[label=(\Alph*)]
+\item $x^2+4y^2\leq25$
+\item $x^2+4y^2<25$
+\item $x^2+4y^2>25$
+\item $x^2+4y^2=25$
+\item $x^2+4y^2\geq25$
+\item All $(x,y)\in\mathbb{R}^2$
+\end{enumerate}
+
+\item {\bf  Range of a surface:} The height is $h(x,y)=5-x^2-4y^2$, for $(x,y)\in\mathbb{R}^2$. What is its range?
+\begin{enumerate}[label=(\Alph*)]
+\item $[0,5]$ \item $(-\infty,5)$ \item $[5,\infty)$
+\item $(-\infty,5]$ \item $[0,\infty)$ \item $\mathbb{R}$
+\end{enumerate}
+
+\item {\bf  Three-dimensional graph:} Which description fits $z=4-x^2-y^2$?
+\begin{enumerate}[label=(\Alph*)]
+\item A downward-opening circular paraboloid with maximum height $4$
+\item An upward-opening circular paraboloid with minimum height $4$
+\item A plane with constant height $4$
+\item A circular cylinder parallel to the $z$-axis
+\item A cone with its vertex at height $4$
+\item A sphere of radius $4$
+\end{enumerate}
+
+\item {\bf  Level curve:} For $f(x,y)=9-x^2-y^2$, which equation represents the level curve $f(x,y)=5$?
+\begin{enumerate}[label=(\Alph*)]
+\item $x+y=4$ \item $x^2-y^2=4$ \item $x^2+y^2=5$
+\item $x^2+y^2=9$ \item $x^2+y^2=16$ \item $x^2+y^2=4$
+\end{enumerate}
+
+\item {\bf  Continuity:} Consider $S(x,y)=\dfrac{x^2+y^2+1}{x^2+y^2+2}$. Which statement is correct?
+\begin{enumerate}[label=(\Alph*)]
+\item $S$ is undefined at the origin.
+\item $S$ is discontinuous whenever $x=y$.
+\item $S$ is continuous throughout $\mathbb{R}^2$.
+\item $S$ is continuous only outside the unit circle.
+\item $S$ is discontinuous whenever $x=0$.
+\item $S$ is defined only when $x^2+y^2>0$.
+\end{enumerate}
+
+\item {\bf  Meaning of a partial derivative:} A response is $R(x,y)=3x+2y$. What does $R_x=3$ mean?
+\begin{enumerate}[label=(\Alph*)]
+\item The response is always equal to $3$.
+\item The response changes by $2$ units whenever $x$ increases by one unit.
+\item The response does not depend on $x$.
+\item The response changes by $3$ units whenever $y$ increases by one unit.
+\item With $y$ fixed, increasing $x$ by one unit increases $R$ by $3$ units.
+\item The response is maximized when $x=3$.
+\end{enumerate}
+
+\item {\bf  Higher-order partial derivatives:} For $f(x,y)=x^2y+y^3$, what is $f_{xx}(1,2)$?
+\begin{enumerate}[label=(\Alph*)]
+\item $2$ \item $4$ \item $6$ \item $8$ \item $10$ \item $12$
+\end{enumerate}
+
+\item {\bf  Mixed partial derivative:} A cost model is $C(x,y)=xy+x^2$. What does $C_{xy}=1$ indicate?
+\begin{enumerate}[label=(\Alph*)]
+\item The cost is always equal to $1$.
+\item The marginal cost with respect to $x$ is always zero.
+\item The marginal cost with respect to $y$ does not depend on $x$.
+\item The rate of change of $C_x$ with respect to $y$ is $1$.
+\item The function has a local maximum at the origin.
+\item The function is independent of both variables.
+\end{enumerate}
+
+\item {\bf  Tangent line to a vertical trace:} A surface is $z=x^2+2y$. For the cross-section $y=1$, what is the tangent line at $x=2$?
+\begin{enumerate}[label=(\Alph*)]
+\item $z=6+4(x-2)$ \item $z=4+2(x-2)$
+\item $z=6+2(x-2)$ \item $z=4+4(x-2)$
+\item $z=6+(x-2)$ \item $z=2x+2$
+\end{enumerate}
+
+\item {\bf  Gradient and level curves:} For $f(x,y)=x^2+4y^2$, which vector is tangent to the level curve at $(1,1)$?
+\begin{enumerate}[label=(\Alph*)]
+\item $(1,1)$ \item $(1,2)$ \item $(2,1)$
+\item $(1,4)$ \item $(2,4)$ \item $(4,-1)$
+\end{enumerate}
+
+\item {\bf  Directional derivative:} The temperature field is $T(x,y)=xy$. Find the directional derivative at $(1,2)$ in the direction $\mathbf v=(3,4)$.
+\begin{enumerate}[label=(\Alph*)]
+\item $1$ \item $\dfrac32$ \item $2$
+\item $\dfrac52$ \item $3$ \item $4$
+\end{enumerate}
+
+\item {\bf  Direction of greatest increase:} At a point where $\nabla T\ne\mathbf0$, which direction gives the greatest instantaneous increase in $T$?
+\begin{enumerate}[label=(\Alph*)]
+\item Any direction tangent to the level curve
+\item The direction opposite to the gradient
+\item A direction perpendicular to the gradient
+\item The direction of the gradient
+\item Any direction with zero directional derivative
+\item A direction in which the temperature is constant
+\end{enumerate}
+
+\item {\bf  Chain rule:} Let $z=x^2+\sin y$, $x=r^2$, and $y=\ln h$, where $r$ is held fixed. For $h>0$, find $\partial z/\partial h$.
+\begin{enumerate}[label=(\Alph*)]
+\item $2r$ \item $2r^2h$ \item $\sin h$
+\item $\dfrac1h$ \item $\dfrac{\cos(\ln h)}h$
+\item $2r^2+\cos(\ln h)$
+\end{enumerate}
+
+\item {\bf  Implicit differentiation:} A point moves along $x^2+4y^2=25$. Find $dy/dx$ at $(3,2)$.
+\begin{enumerate}[label=(\Alph*)]
+\item $-\dfrac34$ \item $-\dfrac23$ \item $-\dfrac43$
+\item $-\dfrac32$ \item $-\dfrac38$ \item $\dfrac38$
+\end{enumerate}
+
+\item {\bf  Inconclusive second-derivative test:} For $f(x,y)=x^4+y^4$, the test gives $D=0$ at the origin. Which statement is correct?
+\begin{enumerate}[label=(\Alph*)]
+\item The origin must be a saddle point.
+\item The origin must be a local maximum.
+\item The test alone is inconclusive; another argument is needed.
+\item The function is undefined at the origin.
+\item The origin cannot be a critical point.
+\item The function has no minimum anywhere.
+\end{enumerate}
+
+\item {\bf  Classifying a critical point:} At a critical point $(a,b)$, suppose $D=f_{xx}f_{yy}-(f_{xy})^2>0$ and $f_{xx}(a,b)<0$. What follows?
+\begin{enumerate}[label=(\Alph*)]
+\item The point is a local maximum.
+\item The point is a local minimum.
+\item The point is a saddle point.
+\item The function must be constant.
+\item The point is not a critical point.
+\item The test necessarily gives no information.
+\end{enumerate}
+
+\item {\bf  Absolute extrema:} A continuous cost function is defined on a nonempty closed and bounded region. What follows from the Extreme Value Theorem?
+\begin{enumerate}[label=(\Alph*)]
+\item The function must have infinitely many critical points.
+\item Every point in the region is a minimum.
+\item The function must be differentiable everywhere.
+\item The function attains both an absolute maximum and an absolute minimum.
+\item The function must have exactly one maximum.
+\item The absolute extrema must occur in the interior.
+\end{enumerate}
+
+\item {\bf  Absolute maximum on a rectangle:} Let $P(x,y)=x^2+y^2$ on $-1\leq x\leq2$, $-1\leq y\leq1$. Find its absolute maximum.
+\begin{enumerate}[label=(\Alph*)]
+\item $2$ \item $5$ \item $4$ \item $3$ \item $1$ \item $8$
+\end{enumerate}
+
+\item {\bf  Lagrange multipliers:} At a regular constrained extremum of $f(x,y)$ subject to $g(x,y)=c$, what is the relationship between the gradients?
+\begin{enumerate}[label=(\Alph*)]
+\item Both gradients must be zero.
+\item The gradients must have equal magnitudes.
+\item The gradients must be perpendicular.
+\item The gradients must point in opposite coordinate directions.
+\item The gradients must be unrelated.
+\item The gradients are parallel: $\nabla f=\lambda\nabla g$ for some scalar $\lambda$.
+\end{enumerate}
+
+\item {\bf  Constrained production:} Let $P(x,y)=xy$, $x,y>0$, subject to $x+y=10$. Find the maximum possible value of $P$.
+\begin{enumerate}[label=(\Alph*)]
+\item $10$ \item $20$ \item $40$ \item $50$ \item $25$ \item $100$
+\end{enumerate}
+
+\item {\bf  Linear objective on a circle:} Maximize $F(x,y)=3x+4y$ subject to $x^2+y^2=1$. What is the maximum?
+\begin{enumerate}[label=(\Alph*)]
+\item $5$ \item $4$ \item $3$ \item $7$ \item $12$ \item $25$
+\end{enumerate}
+
+\item {\bf  Minimum under a linear constraint:} Minimize $C(x,y)=x^2+y^2$ subject to $x+2y=10$, for unrestricted real $x,y$. What is the minimum?
+\begin{enumerate}[label=(\Alph*)]
+\item $10$ \item $16$ \item $25$ \item $20$ \item $40$ \item $100$
+\end{enumerate}
+
+\item {\bf  Linearization of an exponential model:} For $f(x,y)=e^{x+y}$, which expression is its linearization at $(0,0)$?
+\begin{enumerate}[label=(\Alph*)]
+\item $L(x,y)=e^{x+y}$ \item $L(x,y)=x+y$
+\item $L(x,y)=1+x+y$ \item $L(x,y)=1+xy$
+\item $L(x,y)=1-x-y$ \item $L(x,y)=e^x+e^y$
+\end{enumerate}
+
+\item {\bf  Vertical trace:} The surface is $z=x^2-2y$. If $y=1$, which curve is obtained?
+\begin{enumerate}[label=(\Alph*)]
+\item $z=x^2+2$, an upward-opening parabola
+\item $z=2-x^2$, a downward-opening parabola
+\item $z=x-2$, a straight line
+\item $z=x^2-1$, an upward-opening parabola
+\item $z=2x^2$, an upward-opening parabola
+\item $z=x^2-2$, an upward-opening parabola
+\end{enumerate}
+\end{enumerate}
+
+\section{Answer Key}
+\begin{center}
+\begin{longtable}{@{}rcl@{}}
+\toprule
+{\bf  Question}&{\bf  Answer}&{\bf  Main concept}\\
+\midrule
+1&B&Domain of a logarithmic function\\
+2&D&Range of a multivariable function\\
+3&A&Graph of a function of two variables\\
+4&F&Level curves\\
+5&C&Continuity\\
+6&E&Interpretation of a partial derivative\\
+7&B&Higher-order partial derivatives\\
+8&D&Mixed partial derivatives\\
+9&A&Tangent line to a vertical trace\\
+10&F&Gradient perpendicular to a level curve\\
+11&C&Directional derivative\\
+12&D&Direction of greatest increase\\
+13&E&Chain rule\\
+14&E&Implicit differentiation\\
+15&C&Inconclusive second-derivative test\\
+16&A&Classification of a local maximum\\
+17&D&Extreme Value Theorem\\
+18&B&Absolute extrema on a closed region\\
+19&F&Lagrange multipliers\\
+20&E&Constrained optimization\\
+21&A&Constrained optimization on a circle\\
+22&D&Minimum under a linear constraint\\
+23&C&Linearization and tangent-plane approximation\\
+24&F&Vertical traces\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\noindent
+{\bf  Scoring rule:}
+\[
+\text{Score}=
+\begin{cases}
+1, & \text{if the selected choice is correct},\\
+0, & \text{if the selected choice is incorrect}.
+\end{cases}
+\]
+\printbibliography
+\end{document}
