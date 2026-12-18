@@ -1,0 +1,710 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage{longtable,booktabs}
+\usepackage{multicol}
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+ \usepackage{amsmath}
+ \usepackage{amsfonts}
+ \usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\everymath{\displaystyle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}%%palatino font for text
+\usepackage[euler-digits,euler-hat-accent]{eulervm}%euler for math font
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{ragged2e}%%%%%%%%%%%%%%for \justify
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{graphicx} % Required for including images
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[colorlinks=true]{hyperref}%
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fontspec}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheoremstyle{mystyle}%                % Name
+  {}%                                     % Space above
+  {}%                                     % Space below
+  {\itshape}%                             % Body font
+  {}%                                     % Indent amount
+  {\bf    series}%                            % Theorem head font
+  {.}%                                    % Punctuation after theorem head
+  { }%                                    % Space after theorem head, ' ', or \newline
+  {}%                                     % Theorem head spec (can be left empty, meaning `normal')
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{mystyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{solution}{Solution}
+\newtheorem{conclusion}{Conclusion}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\numberwithin{proposition}{section}
+\numberwithin{example}{section}
+\numberwithin{remark}{section}
+\numberwithin{lemma}{section}
+\numberwithin{corollary}{section}
+\numberwithin{definition}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[shortlabels]{enumitem}
+\usepackage{soul}%%for highlighting texts and equations begin inside $$..\hl{some text here}
+\newcommand{\mathcolorbox}[2]{\colorbox{#1}{$\displaystyle #2$}}%%to highlight math equations which is inside \begin{equation}...\end{equation}
+\usepackage{authblk}
+\title{
+{\large Engineering Applied Mathematics IIB for Four Players with Six Number of Jester Cards on Multiple Integrals--\href{https://play.0-or-1-games.workers.dev/0-Or-1-Games-for-Engineering-Studies/0-Or-1-Games-for-Engineering-Applied-Mathematics-IIB/0O1GFEAMIIB}{Level 7}}
+}
+\author[$~$]{\small Dagnachew Jenber}
+%\author[3,$*$]{Habtu Zegeye}
+%\author[1]{Mollalgn Haile Takele}
+%\author[4]{Abebe Regassa Tufa}
+% \affil[1]{ Department of Mathematics, Bahir Dar University, Bahir Dar, Ethiopia.}
+\affil[$~$]{Department of Mathematics, Addis Ababa Science and Technology University, Addis Ababa, Ethiopia.}
+%\affil[3]{Department of Mathematics, Botswana International University of Science and Technology, Private Bag 16, Palapye, Botswana.}
+%\affil[4]{Department of Mathematics, University of Botswana, Private Bag 00704 Gaborone, Botswana.}
+% \affil[$*$]{Corresponding author: Dagnachew Jenber, dagnachew.Jenber@aastu.edu.et}
+%\date{}                     %% if you don't need date to appear
+\setcounter{Maxaffil}{0}
+\renewcommand\Affilfont{\itshape\small}
+\usepackage{xhfill}
+\setlength{\parindent}{0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[backend=bibtex,maxnames=1000,minnames=10,maxalphanames=1000,
+minalphanames=10,style=numeric,sorting=anyt,firstinits=true]{biblatex}
+\DeclareNameAlias{default}{last-first}
+\addbibresource{volume-1-article-26.1.7.bib}
+\renewbibmacro{in:}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+\usepackage{geometry}
+\usepackage{graphicx}
+\makeatletter         
+\def\@maketitle{
+\raggedright
+%\setlength{\columnseprule}{-10cm} % Adds a vertical rule between columns
+
+\begin{center}
+{\large \bfseries \sffamily \@title }\\[1.5ex]
+{  \@author}\\[8ex]
+\end{center}}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\makeatletter
+\makeatletter
+\renewcommand\tableofcontents{%
+  \null\hfill{\bf    \Large\contentsname}\hfill\null\par
+  \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}%
+  \@starttoc{toc}%
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{hyperref}% http://ctan.org/pkg/hyperref
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+\fontfamily{kpfonts}
+\hypersetup{
+  colorlinks,
+  citecolor=red,
+  linkcolor=red,
+  urlcolor=blue}
+
+  \hypersetup{
+  citebordercolor=red,
+  filebordercolor=red,
+  linkbordercolor=blue
+}
+\centering
+{\bf     Abstract}
+\justify
+This work presents 32 number of cards from applied mathematics IIB degree level  focused on multiple integrals. The jester cards are A, B, C, D, E and F.
+%\justify
+\renewcommand{\thefootnote}{}%remove numbering for the footnote
+\footnotetext{\scriptsize \textcopyright\ The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modiﬁed the licensed material. You do not have permission under this licence to share adapted material derived
+from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visit \url{https://creativecommons.org/licenses/by-nc-nd/4.0/}.}
+\renewcommand{\thefootnote}{\arabic{footnote}}%%restore default numbering for future footnotes
+
+
+\section{Introduction}
+\label{S:2}
+At present, the decline in the reading community has reached a worrisome level. For many reasons, people have stopped sitting down and reading. For instance, wasting time on useless social media and in trivial places are among the many minor reasons. In 2025, Jenber proposed a solution to this through a major share company established under the title "Zero or One Trading Share Company." This share company believes that the problem mentioned above can be solved in the following ways. We found the solution included in this writing to be convincing (for more information, see the foundation document of 0 or 1 game \cite{ZOOTSC}). The solution presented by this share company is briefly summarized below:
+\begin{enumerate}\item[(1)] Making reading or studying entertaining, profitable, and rewarding. One of the methods for studying or acquiring new knowledge is understanding things by associating them with their equivalents. For example, an English word has many synonyms. Trying to memorize them by associating them is considered one of the best methods. However, to make this exercise unforgettable, doing it in the form of a game while having fun and discussing in groups makes it preferable.There are scientific studies conducted around studying English vocabulary by preparing cards (for example, see \cite{aslan2011teaching,azabdaftari2012comparing,bryson2012using,kosim2013improving,nikoopour2014vocabulary,nugroho2012improving,saputri2017improving,senzaki2017reinventing,sitompul2013teaching,wahyuni2014flashcards}).
+\item[(2)] Understanding things by associating them according to their types stimulates thinking, makes one inquisitive, sparks discussions with friends, and even drives one to search for reference books. And when done this way, it takes a much longer time to forget that thing.
+\item[(3)] Furthermore, if this association is done enjoyably in the form of a game with friends, and if a bonus/reward is given to the winner to encourage knowledge and learning, the game will become popular.
+\item[(4)] Developing various types of entertaining games to execute the solutions mentioned in 1-3 above.
+\end{enumerate}
+In this paper, we have prepared cards for the 0 or 1 game. We have briefly described the number of cards as follows. Let the number of jester cards be $6$ and the number of players be $k = 4$. Therefore, the total number of cards, $n = 8 \times 4 + 6 = 38$. Thus, including the jester cards, there are a total of $38$ cards. The player cards will be $38 - 6 = 32$ cards; $32$ is a multiple of $8$ (for more information, see the 0 or 1 game foundation document \cite{ZOOTSC}). The jester cards are A, B, C, D, E and F.
+\section{Preliminary}
+\label{S:2}
+\subsection{Double Integrals}
+A double integral extends the definite integral to functions of two variables.
+For a continuous function $f(x,y)$ over a rectangular region
+$R=[a,b]\times[c,d]$,
+\[
+\iint_R f(x,y)\,dA
+=\int_a^b\int_c^d f(x,y)\,dy\,dx,
+\]
+where $dA=dx\,dy$ is an infinitesimal area element. It represents the limit
+of sums of function values multiplied by small area elements.
+
+{\bf  Example.} Evaluate
+\[
+\begin{aligned}
+\int_0^2\int_0^1(x+y)\,dy\,dx
+&=\int_0^2\left[xy+\frac{y^2}{2}\right]_0^1dx\\
+&=\int_0^2\left(x+\frac12\right)dx
+=\left[\frac{x^2}{2}+\frac{x}{2}\right]_0^2=3.
+\end{aligned}
+\]
+
+\subsection{Iterated Integrals}
+An iterated integral evaluates a double integral through two successive
+single integrations. In
+\[
+\int_a^b\int_c^d f(x,y)\,dy\,dx,
+\]
+we first integrate with respect to $y$, treating $x$ as constant, and then
+integrate the result with respect to $x$. The order is read from the inside
+outward.
+
+{\bf  Example.}
+\[
+\begin{aligned}
+\int_0^2\int_0^3xy\,dx\,dy
+&=\int_0^2\left[\frac{x^2y}{2}\right]_0^3dy
+=\int_0^2\frac{9y}{2}\,dy=9.
+\end{aligned}
+\]
+
+\subsection{Fubini's Theorem}
+If $f$ is continuous on $R=[a,b]\times[c,d]$, then
+\[
+\boxed{\iint_R f(x,y)\,dA
+=\int_a^b\int_c^d f(x,y)\,dy\,dx
+=\int_c^d\int_a^b f(x,y)\,dx\,dy.}
+\]
+Thus, under the appropriate conditions, the order of integration can be
+interchanged without changing the integral's value. The order may be chosen
+to simplify calculation. In engineering, double integrals can calculate a
+total accumulated quantity, such as heat distributed across a plate.
+
+\subsection{Double Integrals over Nonrectangular Regions}
+A {\bf  Type I region} has the description
+\[
+D=\{(x,y):a\leq x\leq b,\ g_1(x)\leq y\leq g_2(x)\},
+\quad
+\iint_D f\,dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx.
+\]
+The inner limits depend on $x$. A {\bf  Type II region} has the description
+\[
+D=\{(x,y):c\leq y\leq d,\ h_1(y)\leq x\leq h_2(y)\},
+\quad
+\iint_D f\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy.
+\]
+The inner limits depend on $y$.
+
+{\bf  Example.} The curves $y=x^2$ and $y=2x$ intersect when
+$x^2=2x$, so $x=0,2$. The region is
+$0\leq x\leq2$, $x^2\leq y\leq2x$. Its area is
+\[
+A=\int_0^2\int_{x^2}^{2x}1\,dy\,dx
+=\int_0^2(2x-x^2)\,dx=\frac43.
+\]
+
+\subsection{Reversing the Order of Integration}
+Reversing the order means describing the same region using a different
+sequence of limits. For example,
+\[
+D=\{(x,y):0\leq x\leq1,\ x\leq y\leq1\}
+=\{(x,y):0\leq y\leq1,\ 0\leq x\leq y\},
+\]
+so
+\[
+\boxed{\int_0^1\int_x^1 f(x,y)\,dy\,dx
+=\int_0^1\int_0^y f(x,y)\,dx\,dy.}
+\]
+This can make an integral easier to evaluate, particularly when the original
+inner integral has no elementary antiderivative. It is useful in calculations
+over triangular or curved regions.
+
+\subsection{Volume Using Double Integrals}
+If $f(x,y)\geq0$ over $R$, the volume between $z=f(x,y)$ and the $xy$-plane is
+\[
+\boxed{V=\iint_R f(x,y)\,dA.}
+\]
+The function gives the height above each point of the base.
+
+{\bf  Example.} Under $z=4-x-y$, for $0\leq x\leq1$, $0\leq y\leq2$,
+\[
+\begin{aligned}
+V&=\int_0^2\int_0^1(4-x-y)\,dx\,dy\\
+&=\int_0^2\left(\frac72-y\right)dy=5.
+\end{aligned}
+\]
+
+\subsection{Area Using Double Integrals}
+The area of a plane region is
+\[
+\boxed{A=\iint_R1\,dA.}
+\]
+For the region between $y=x^2$ and $y=2x$, $0\leq x\leq2$,
+\[
+A=\int_0^2\int_{x^2}^{2x}1\,dy\,dx
+=\int_0^2(2x-x^2)\,dx=\frac43.
+\]
+
+\subsection{Surface Area Using Double Integrals}
+For a surface $z=f(x,y)$ over $R$, if its first partial derivatives are
+continuous, its surface area is
+\[
+\boxed{A=\iint_R\sqrt{1+f_x^2+f_y^2}\,dA.}
+\]
+For $z=2-x^2-y^2$, we have $f_x=-2x$ and $f_y=-2y$, so the integrand is
+$\sqrt{1+4x^2+4y^2}$. The integral is taken over the projection onto the
+$xy$-plane. This formula is useful for curved roofs, plates, and manufactured
+components.
+
+\subsection{Double Integrals in Polar Coordinates}
+Polar coordinates are useful for circular or radially symmetric regions:
+\[
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad x^2+y^2=r^2,
+\quad \boxed{dA=r\,dr\,d\theta}.
+\]
+Thus,
+\[
+\iint_R f(x,y)\,dA
+=\int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)}
+f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+\]
+For example, over $x^2+y^2\leq4$,
+\[
+\begin{aligned}
+\iint_R(x^2+y^2)\,dA
+&=\int_0^{2\pi}\int_0^2r^2(r\,dr\,d\theta)\\
+&=\int_0^{2\pi}\int_0^2r^3\,dr\,d\theta=8\pi.
+\end{aligned}
+\]
+The additional factor $r$ in the area element is essential.
+
+\subsection{Finding Areas Using Polar Double Integrals}
+If a polar region is bounded by $r=0$ and $r=g(\theta)$, then
+\[
+\boxed{A=\frac12\int_\alpha^\beta[g(\theta)]^2\,d\theta.}
+\]
+For $r=2\cos\theta$, $-\pi/2\leq\theta\leq\pi/2$,
+\[
+A=\frac12\int_{-\pi/2}^{\pi/2}4\cos^2\theta\,d\theta=\pi.
+\]
+This curve is a circle of radius $1$.
+
+\subsection{Triple Integrals}
+A triple integral accumulates a three-variable function over a solid $E$:
+\[
+\boxed{\iiint_E f(x,y,z)\,dV},\qquad dV=dx\,dy\,dz
+\]
+in rectangular coordinates. For a box
+$B=[a,b]\times[c,d]\times[e,g]$, one order is
+\[
+\iiint_Bf\,dV=\int_e^g\int_c^d\int_a^b f(x,y,z)\,dx\,dy\,dz.
+\]
+For continuous functions on a box, the order can be changed.
+
+{\bf  Example.}
+\[
+\begin{aligned}
+\int_0^1\int_0^2\int_0^3xyz\,dx\,dy\,dz
+&=\left(\int_0^3x\,dx\right)
+\left(\int_0^2y\,dy\right)
+\left(\int_0^1z\,dz\right)\\
+&=\frac92\cdot2\cdot\frac12=\frac92.
+\end{aligned}
+\]
+For a nonrectangular solid with
+$0\leq x\leq1$, $0\leq y\leq1-x$, $0\leq z\leq2$, an iterated integral is
+\[
+\int_0^1\int_0^{1-x}\int_0^2f(x,y,z)\,dz\,dy\,dx.
+\]
+
+\subsection{Applications of Triple Integrals}
+The volume of a solid $E$ is
+\[
+\boxed{V=\iiint_E1\,dV.}
+\]
+If $\rho(x,y,z)$ is its density, its mass is
+\[
+\boxed{M=\iiint_E\rho(x,y,z)\,dV.}
+\]
+For constant density $\rho_0$, $M=\rho_0V$. For example, a solid of volume
+$10$ and uniform density $3$ has mass $M=3(10)=30$.
+
+The center of mass has coordinates
+\[
+\bar{x}=\frac1M\iiint_Ex\rho\,dV,\quad
+\bar{y}=\frac1M\iiint_Ey\rho\,dV,\quad
+\bar{z}=\frac1M\iiint_Ez\rho\,dV.
+\]
+It is the balance point; for uniform density it coincides with the geometric
+centroid. These formulas are used in structural design and mechanical
+engineering.
+
+\subsection{Cylindrical Coordinates}
+Cylindrical coordinates extend polar coordinates into three dimensions:
+\[
+x=r\cos\theta,\quad y=r\sin\theta,\quad z=z,\quad x^2+y^2=r^2,
+\quad\boxed{dV=r\,dr\,d\theta\,dz}.
+\]
+They are natural for cylinders centered on the $z$-axis.
+
+{\bf  Example.} A cylinder of radius $2$ and height $3$ has
+$0\leq r\leq2$, $0\leq\theta\leq2\pi$, $0\leq z\leq3$. Hence
+\[
+V=\int_0^3\int_0^{2\pi}\int_0^2r\,dr\,d\theta\,dz
+=3(2\pi)(2)=12\pi.
+\]
+
+\subsection{Spherical Coordinates}
+Spherical coordinates are useful for spheres and cones:
+\[
+x=\rho\sin\phi\cos\theta,\quad
+y=\rho\sin\phi\sin\theta,\quad
+z=\rho\cos\phi,\quad x^2+y^2+z^2=\rho^2,
+\]
+\[
+\boxed{dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi.}
+\]
+Here $\rho$ is distance from the origin, $\theta$ is the angle in the
+$xy$-plane, and $\phi$ is measured from the positive $z$-axis. For a sphere
+of radius $a$, $0\leq\rho\leq a$, $0\leq\theta\leq2\pi$,
+$0\leq\phi\leq\pi$. Its volume is
+\[
+\begin{aligned}
+V&=\int_0^\pi\int_0^{2\pi}\int_0^a
+\rho^2\sin\phi\,d\rho\,d\theta\,d\phi\\
+&=\frac{a^3}{3}(2\pi)(2)=\frac43\pi a^3.
+\end{aligned}
+\]
+
+\subsection{Change of Variables and the Jacobian}
+A change of variables replaces the original variables with new ones to
+simplify an integral or its region. If $x=x(u,v)$ and $y=y(u,v)$, the
+Jacobian is
+\[
+\boxed{
+J=\frac{\partial(x,y)}{\partial(u,v)}
+=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}
+=x_uy_v-x_vy_u.}
+\]
+The change-of-variables formula is
+\[
+\boxed{\iint_Rf(x,y)\,dA
+=\iint_Sf(x(u,v),y(u,v))\,|J|\,du\,dv.}
+\]
+The absolute value accounts for area scaling. For $x=2u$, $y=3v$,
+\[
+J=\begin{vmatrix}2&0\\0&3\end{vmatrix}=6,\qquad dA=6\,du\,dv.
+\]
+Thus a small rectangular area in the $uv$-plane is enlarged by a factor of
+$6$.
+
+\section{Jester and Player Cards}
+\label{S:3}
+\subsection{Instructions}
+
+Each question has six answer choices, labelled
+A, B, C, D, E, and F. Exactly one choice is correct
+for each question, and the other five are incorrect.
+
+During each play, a student selects one answer choice.
+A correct selection earns a score of $1$, while an
+incorrect selection earns a score of $0$.
+
+
+\subsection{Jester Cards}
+
+The jester cards contain the texts A, B, C, D, E and F.
+
+\subsection{Player Cards}
+
+\subsection*{Section A: Double Integrals and Iterated Integrals}
+\begin{enumerate}[label={\bf  Question \arabic*.},leftmargin=*]
+\item An engineer models the distribution of a quantity over a rectangular plate. The total accumulated quantity is represented by $\iint_R f(x,y)\,dA$. What does the double integral fundamentally represent?
+\begin{enumerate}[label=\Alph*.]
+\item The maximum value of $f$ on the plate.
+\item The derivative of $f$ with respect to $x$.
+\item The accumulated contribution of $f$ over the entire two-dimensional region.
+\item The length of the boundary of the plate.
+\item The value of $f$ at the center of the plate.
+\item The slope of the surface at every point.
+\end{enumerate}
+\item Evaluate $\displaystyle\int_0^2\int_0^1(2x+y)\,dy\,dx$.
+\begin{enumerate}[label=\Alph*.]\item $3$\item $4$\item $5$\item $6$\item $7$\item $8$\end{enumerate}
+\item A continuous function is integrated over a rectangular region. Which theorem justifies changing the order of integration without changing the value?
+\begin{enumerate}[label=\Alph*.]\item Green's theorem\item Stokes' theorem\item Divergence theorem\item Mean Value Theorem\item Fubini's theorem\item Rolle's theorem\end{enumerate}
+\item Which iterated integral represents integrating first with respect to $x$, then with respect to $y$, over $0\leq x\leq3$, $1\leq y\leq4$?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\int_0^3\int_1^4f(x,y)\,dx\,dy$
+\item $\displaystyle\int_1^4\int_0^3f(x,y)\,dx\,dy$
+\item $\displaystyle\int_0^3\int_1^4f(x,y)\,dy\,dx$
+\item $\displaystyle\int_1^4\int_0^3f(x,y)\,dy\,dx$
+\item $\displaystyle\int_0^4\int_1^3f(x,y)\,dx\,dy$
+\item $\displaystyle\int_1^3\int_0^4f(x,y)\,dy\,dx$
+\end{enumerate}
+\item A region is bounded by $0\leq x\leq2$, $x^2\leq y\leq2x$. Which integral correctly represents its area?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\int_0^2\int_{x^2}^{2x}1\,dy\,dx$
+\item $\displaystyle\int_0^2\int_{2x}^{x^2}1\,dy\,dx$
+\item $\displaystyle\int_0^2\int_0^{x^2}1\,dy\,dx$
+\item $\displaystyle\int_0^2\int_0^{2x}x\,dy\,dx$
+\item $\displaystyle\int_0^2\int_{x^2}^{2x}x\,dx\,dy$
+\item $\displaystyle\int_0^2\int_{2x}^{x^2}x\,dx\,dy$
+\end{enumerate}
+\item The region is described by $0\leq x\leq1$, $x\leq y\leq1$. Which is the equivalent description after reversing the order?
+\begin{enumerate}[label=\Alph*.]
+\item $0\leq y\leq1,\ y\leq x\leq1$
+\item $0\leq y\leq1,\ 0\leq x\leq y$
+\item $0\leq y\leq1,\ 1\leq x\leq y$
+\item $1\leq y\leq2,\ 0\leq x\leq y$
+\item $0\leq y\leq2,\ 0\leq x\leq1$
+\item $0\leq y\leq1,\ 0\leq x\leq1$
+\end{enumerate}
+\item Why might an engineer reverse the order of integration?
+\begin{enumerate}[label=\Alph*.]\item To change the physical region.\item To eliminate the area element.\item To guarantee that the integrand becomes zero.\item To convert every double integral into a triple integral.\item To change the value of the integral.\item To obtain an equivalent integral that is easier to evaluate.\end{enumerate}
+\item Evaluate $\displaystyle\int_0^1\int_0^2(x+2y)\,dy\,dx$.
+\begin{enumerate}[label=\Alph*.]\item $2$\item $3$\item $4$\item $5$\item $6$\item $7$\end{enumerate}
+\end{enumerate}
+
+\subsection*{Section B: Applications of Double Integrals}
+\begin{enumerate}[label={\bf  Question \arabic*.},start=9,leftmargin=*]
+\item A surface $z=f(x,y)$ lies above $R$, and $f(x,y)\geq0$. Which expression gives the volume between the surface and the $xy$-plane?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\int_Rf_x\,dA$
+\item $\displaystyle\iint_Rf(x,y)\,dA$
+\item $\displaystyle\iint_Rf^2(x,y)\,dA$
+\item $\displaystyle\int_Rf_y\,dA$
+\item $\displaystyle\iint_R1/f(x,y)\,dA$
+\item $\displaystyle\int_R\sqrt{f(x,y)}\,dA$
+\end{enumerate}
+\item The height is $z=5-x-y$ over $0\leq x\leq1$, $0\leq y\leq2$. What is its volume?
+\begin{enumerate}[label=\Alph*.]\item $4$\item $5$\item $6$\item $7$\item $8$\item $9$\end{enumerate}
+\item Which expression gives the area of a plane region $R$ using a double integral?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\iint_Rx\,dA$\item $\displaystyle\iint_Ry\,dA$\item $\displaystyle\iint_R1\,dA$\item $\displaystyle\iint_Rxy\,dA$\item $\displaystyle\iint_R(x+y)\,dA$\item $\displaystyle\iint_Rx^2\,dA$
+\end{enumerate}
+\item A curved component is described by $z=f(x,y)$. Which expression calculates its surface area above $R$?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\iint_R(1+f_x+f_y)\,dA$
+\item $\displaystyle\iint_R(f_x^2+f_y^2)\,dA$
+\item $\displaystyle\iint_R\sqrt{f_x^2+f_y^2}\,dA$
+\item $\displaystyle\iint_R\sqrt{1+f_x^2+f_y^2}\,dA$
+\item $\displaystyle\iint_R(1+f_x^2+f_y^2)\,dA$
+\item $\displaystyle\iint_Rf(x,y)\,dA$
+\end{enumerate}
+\item For $z=3x^2+2y^2$, what is the expression inside the square root in the surface-area formula?
+\begin{enumerate}[label=\Alph*.]\item $1+36x^2+16y^2$\item $1+9x^2+4y^2$\item $1+6x+4y$\item $1+12x^2+8y^2$\item $1+36x+16y$\item $36x^2+16y^2$\end{enumerate}
+\item Which transformation converts rectangular coordinates into polar coordinates?
+\begin{enumerate}[label=\Alph*.]
+\item $x=r\sin\theta,\ y=r\cos\theta$
+\item $x=r\cos\theta,\ y=r\sin\theta$
+\item $x=r^2\cos\theta,\ y=r^2\sin\theta$
+\item $x=r\theta,\ y=r+\theta$
+\item $x=r\cos^2\theta,\ y=r\sin^2\theta$
+\item $x=r+\cos\theta,\ y=r+\sin\theta$
+\end{enumerate}
+\item When converting a double integral to polar coordinates, which expression replaces $dA$?
+\begin{enumerate}[label=\Alph*.]\item $dr\,d\theta$\item $r^2\,dr\,d\theta$\item $r\,dr\,d\theta$\item $r\sin\theta\,dr\,d\theta$\item $\cos\theta\,dr\,d\theta$\item $r\,d\theta$\end{enumerate}
+\item Evaluate $\iint_R(x^2+y^2)\,dA$ over $x^2+y^2\leq1$.
+\begin{enumerate}[label=\Alph*.]\item $\dfrac{\pi}{2}$\item $\pi$\item $\dfrac{\pi}{4}$\item $2\pi$\item $\dfrac{3\pi}{2}$\item $\dfrac{5\pi}{4}$\end{enumerate}
+\item A circular region is bounded by $r=3$, $0\leq\theta\leq2\pi$. Which integral represents its area?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\int_0^{2\pi}\int_0^3 1\,dr\,d\theta$
+\item $\displaystyle\int_0^{2\pi}\int_0^3 r\,dr\,d\theta$
+\item $\displaystyle\int_0^3\int_0^{2\pi}r^2\,d\theta\,dr$
+\item $\displaystyle\int_0^{2\pi}\int_0^3r^2\,dr\,d\theta$
+\item $\displaystyle\int_0^{2\pi}\int_0^3\theta r\,dr\,d\theta$
+\item $\displaystyle\int_0^3\int_0^{2\pi}1\,dr\,d\theta$
+\end{enumerate}
+\item The polar curve $r=2\cos\theta$, $-\pi/2\leq\theta\leq\pi/2$ encloses a region. What is its area?
+\begin{enumerate}[label=\Alph*.]\item $\pi$\item $2\pi$\item $4\pi$\item $3\pi$\item $\dfrac{\pi}{2}$\item $5\pi$\end{enumerate}
+\end{enumerate}
+
+\subsection*{Section C: Triple Integrals and Their Applications}
+\begin{enumerate}[label={\bf  Question \arabic*.},start=19,leftmargin=*]
+\item Which expression represents the volume of a solid $E$ using a triple integral?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\iiint_Ex\,dV$\item $\displaystyle\iiint_Ey\,dV$\item $\displaystyle\iiint_Ez\,dV$\item $\displaystyle\iiint_E1\,dV$\item $\displaystyle\iiint_Exyz\,dV$\item $\displaystyle\iiint_E(x+y+z)\,dV$
+\end{enumerate}
+\item Evaluate $\displaystyle\int_0^1\int_0^2\int_0^1 1\,dx\,dy\,dz$.
+\begin{enumerate}[label=\Alph*.]\item $1$\item $2$\item $3$\item $4$\item $5$\item $6$\end{enumerate}
+\item A solid has density $\rho(x,y,z)=2$ throughout its volume. Which formula gives its total mass?
+\begin{enumerate}[label=\Alph*.]\item $M=V/2$\item $M=2V$\item $M=V^2$\item $M=2+V$\item $M=V-2$\item $M=V^3$\end{enumerate}
+\item Which expression gives the $x$-coordinate of the center of mass of a solid with density $\rho(x,y,z)$ and mass $M$?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\frac1M\iiint_Ey\rho\,dV$
+\item $\displaystyle\frac1M\iiint_Ez\rho\,dV$
+\item $\displaystyle\iiint_Ex\rho\,dV$
+\item $\displaystyle\frac1V\iiint_E\rho\,dV$
+\item $\displaystyle\frac1M\iiint_Ex\rho\,dV$
+\item $\displaystyle\frac1M\iiint_E(x+y+z)\rho\,dV$
+\end{enumerate}
+\item A solid is bounded by $0\leq x\leq1$, $0\leq y\leq1-x$, $0\leq z\leq2$. Which integral represents its volume?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\int_0^1\int_0^{1-x}\int_0^2 1\,dz\,dy\,dx$
+\item $\displaystyle\int_0^1\int_0^2\int_0^1 1\,dx\,dy\,dz$
+\item $\displaystyle\int_0^2\int_0^1\int_0^1 1\,dx\,dy\,dz$
+\item $\displaystyle\int_0^1\int_0^1\int_0^2 1\,dz\,dy\,dx$
+\item $\displaystyle\int_0^1\int_0^{1+x}\int_0^2 1\,dz\,dy\,dx$
+\item $\displaystyle\int_0^1\int_0^{1-x}\int_0^1 1\,dz\,dy\,dx$
+\end{enumerate}
+\end{enumerate}
+
+\subsection*{Section D: Cylindrical and Spherical Coordinates}
+\begin{enumerate}[label={\bf  Question \arabic*.},start=24,leftmargin=*]
+\item Which relationship is correct when converting rectangular coordinates into cylindrical coordinates?
+\begin{enumerate}[label=\Alph*.]
+\item $x=r\sin\theta,\ y=r\cos\theta,\ z=\rho$
+\item $x=r\cos\theta,\ y=r\sin\theta,\ z=z$
+\item $x=\rho\sin\phi\cos\theta,\ y=\rho\sin\phi\sin\theta,\ z=\rho\cos\phi$
+\item $x=r^2\cos\theta,\ y=r^2\sin\theta,\ z=z^2$
+\item $x=r\cos\theta,\ y=r\sin\theta,\ z=r$
+\item $x=r+\theta,\ y=r-\theta,\ z=z$
+\end{enumerate}
+\item What is the volume element in cylindrical coordinates?
+\begin{enumerate}[label=\Alph*.]
+\item $\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$
+\item $dr\,d\theta\,dz$
+\item $r^2\,dr\,d\theta\,dz$
+\item $r\,dr\,d\theta\,dz$
+\item $r\sin\theta\,dr\,d\theta\,dz$
+\item $r^2\sin\theta\,dr\,d\theta\,dz$
+\end{enumerate}
+\item A cylinder has radius $3$ and height $2$. Which cylindrical-coordinate integral represents its volume?
+\begin{enumerate}[label=\Alph*.]
+\item $\displaystyle\int_0^2\int_0^{2\pi}\int_0^3r\,dr\,d\theta\,dz$
+\item $\displaystyle\int_0^3\int_0^{2\pi}\int_0^2r^2\,dz\,d\theta\,dr$
+\item $\displaystyle\int_0^2\int_0^\pi\int_0^3r\,dr\,d\theta\,dz$
+\item $\displaystyle\int_0^2\int_0^{2\pi}\int_0^3 1\,dr\,d\theta\,dz$
+\item $\displaystyle\int_0^2\int_0^{2\pi}\int_0^3r^2\,dr\,d\theta\,dz$
+\item $\displaystyle\int_0^3\int_0^2\int_0^{2\pi}r\,d\theta\,dz\,dr$
+\end{enumerate}
+\item Which equation represents a sphere of radius $a$, centered at the origin, in spherical coordinates?
+\begin{enumerate}[label=\Alph*.]\item $\rho=a$\item $r=a$\item $\rho^2=a$\item $\rho\sin\phi=a$\item $\rho\cos\theta=a$\item $\rho\sin\theta=a$\end{enumerate}
+\item In the spherical-coordinate convention used in the course material, what does $\phi$ measure?
+\begin{enumerate}[label=\Alph*.]
+\item The angle in the $xy$-plane measured from the positive $x$-axis.
+\item The angle between the positive $x$-axis and the positive $y$-axis.
+\item The angle measured from the positive $z$-axis.
+\item The angle between the positive $y$-axis and the negative $z$-axis only.
+\item The distance from the origin.
+\item The angle between the $x$-axis and the $z$-axis in every point.
+\end{enumerate}
+\item Which expression is the correct spherical-coordinate volume element?
+\begin{enumerate}[label=\Alph*.]
+\item $\rho\,d\rho\,d\theta\,d\phi$
+\item $\rho^2\,d\rho\,d\theta\,d\phi$
+\item $\rho^2\cos\phi\,d\rho\,d\theta\,d\phi$
+\item $\rho\sin\phi\,d\rho\,d\theta\,d\phi$
+\item $\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$
+\item $\rho^3\sin\phi\,d\rho\,d\theta\,d\phi$
+\end{enumerate}
+\item For a complete sphere of radius $a$, which set of spherical-coordinate limits is correct?
+\begin{enumerate}[label=\Alph*.]
+\item $0\leq\rho\leq a,\ 0\leq\theta\leq\pi,\ 0\leq\phi\leq2\pi$
+\item $0\leq\rho\leq a,\ 0\leq\theta\leq2\pi,\ 0\leq\phi\leq\pi$
+\item $0\leq\rho\leq2a,\ 0\leq\theta\leq2\pi,\ 0\leq\phi\leq\pi$
+\item $0\leq\rho\leq a,\ 0\leq\theta\leq\pi,\ 0\leq\phi\leq\pi/2$
+\item $0\leq\rho\leq a,\ 0\leq\theta\leq\pi/2,\ 0\leq\phi\leq2\pi$
+\item $0\leq\rho\leq2\pi,\ 0\leq\theta\leq a,\ 0\leq\phi\leq\pi$
+\end{enumerate}
+\end{enumerate}
+
+\subsection*{Section E: Change of Variables and Jacobians}
+\begin{enumerate}[label={\bf  Question \arabic*.},start=31,leftmargin=*]
+\item A transformation is defined by $x=2u+v$, $y=u+3v$. What is its Jacobian determinant?
+\begin{enumerate}[label=\Alph*.]\item $4$\item $5$\item $6$\item $7$\item $8$\item $9$\end{enumerate}
+\item An engineer changes variables from $(x,y)$ to $(u,v)$. What is the principal purpose of including the absolute value of the Jacobian determinant?
+\begin{enumerate}[label=\Alph*.]
+\item To make the integrand equal to zero.
+\item To eliminate the integration limits.
+\item To change the original region into a three-dimensional solid.
+\item To account for the scaling of area under the transformation.
+\item To guarantee that the new variables are equal.
+\item To remove the need for a change of integration limits.
+\end{enumerate}
+\end{enumerate}
+
+\section{Answer Key}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{1.5cm}p{9cm}}
+\toprule
+{\bf  Question}&{\bf  Answer}&{\bf  Main concept}\\\midrule
+1&C&Meaning of a double integral\\
+2&C&Evaluation of an iterated integral\\
+3&E&Fubini's theorem\\
+4&B&Order of integration\\
+5&A&Type I region and area\\
+6&B&Reversing integration order\\
+7&F&Purpose of reversing integration order\\
+8&D&Evaluation of a double integral\\
+9&B&Volume using double integrals\\
+10&D&Volume under a plane\\
+11&C&Area using double integrals\\
+12&D&Surface area\\
+13&A&Surface-area integrand\\
+14&B&Polar-coordinate transformation\\
+15&C&Polar area element\\
+16&A&Double integral in polar coordinates\\
+17&B&Area of a circular region\\
+18&A&Area using a polar curve\\
+19&D&Volume using triple integrals\\
+20&B&Triple integral over a box\\
+21&B&Mass with constant density\\
+22&E&Center of mass\\
+23&A&Triple integral over a nonrectangular solid\\
+24&B&Cylindrical coordinates\\
+25&D&Cylindrical volume element\\
+26&A&Volume of a cylinder\\
+27&A&Spherical equation of a sphere\\
+28&C&Interpretation of spherical angle\\
+29&E&Spherical volume element\\
+30&B&Limits for a complete sphere\\
+31&C&Jacobian determinant\\
+32&D&Change of variables\\
+\bottomrule
+\end{longtable}
+\end{center}
+\noindent
+{\bf    Scoring rule:}
+\[
+\text{Score}=
+\begin{cases}
+1, & \text{if the selected choice is correct},\\
+0, & \text{if the selected choice is incorrect}.
+\end{cases}
+\]
+\printbibliography
+\end{document}
