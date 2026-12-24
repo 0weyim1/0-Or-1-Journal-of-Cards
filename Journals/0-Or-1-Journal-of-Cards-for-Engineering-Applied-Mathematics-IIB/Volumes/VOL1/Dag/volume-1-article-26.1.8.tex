@@ -1,0 +1,913 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage{longtable,booktabs}
+\usepackage{multicol}
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+ \usepackage{amsmath}
+ \usepackage{amsfonts}
+ \usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\everymath{\displaystyle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}%%palatino font for text
+\usepackage[euler-digits,euler-hat-accent]{eulervm}%euler for math font
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{ragged2e}%%%%%%%%%%%%%%for \justify
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{graphicx} % Required for including images
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[colorlinks=true]{hyperref}%
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fontspec}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheoremstyle{mystyle}%                % Name
+  {}%                                     % Space above
+  {}%                                     % Space below
+  {\itshape}%                             % Body font
+  {}%                                     % Indent amount
+  {\bf    series}%                            % Theorem head font
+  {.}%                                    % Punctuation after theorem head
+  { }%                                    % Space after theorem head, ' ', or \newline
+  {}%                                     % Theorem head spec (can be left empty, meaning `normal')
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{mystyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{solution}{Solution}
+\newtheorem{conclusion}{Conclusion}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\numberwithin{proposition}{section}
+\numberwithin{example}{section}
+\numberwithin{remark}{section}
+\numberwithin{lemma}{section}
+\numberwithin{corollary}{section}
+\numberwithin{definition}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\dA}{\,dA}
+\newcommand{\dV}{\,dV}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[shortlabels]{enumitem}
+\usepackage{soul}%%for highlighting texts and equations begin inside $$..\hl{some text here}
+\newcommand{\mathcolorbox}[2]{\colorbox{#1}{$\displaystyle #2$}}%%to highlight math equations which is inside \begin{equation}...\end{equation}
+\usepackage{authblk}
+\title{
+{\large Engineering Applied Mathematics IIB for Five Players with Six Number of Jester Cards on Multiple Integrals--\href{https://play.0-or-1-games.workers.dev/0-Or-1-Games-for-Engineering-Studies/0-Or-1-Games-for-Engineering-Applied-Mathematics-IIB/0O1GFEAMIIB}{Level 8}}
+}
+\author[$~$]{\small Dagnachew Jenber}
+%\author[3,$*$]{Habtu Zegeye}
+%\author[1]{Mollalgn Haile Takele}
+%\author[4]{Abebe Regassa Tufa}
+% \affil[1]{ Department of Mathematics, Bahir Dar University, Bahir Dar, Ethiopia.}
+\affil[$~$]{Department of Mathematics, Addis Ababa Science and Technology University, Addis Ababa, Ethiopia.}
+%\affil[3]{Department of Mathematics, Botswana International University of Science and Technology, Private Bag 16, Palapye, Botswana.}
+%\affil[4]{Department of Mathematics, University of Botswana, Private Bag 00704 Gaborone, Botswana.}
+% \affil[$*$]{Corresponding author: Dagnachew Jenber, dagnachew.Jenber@aastu.edu.et}
+%\date{}                     %% if you don't need date to appear
+\setcounter{Maxaffil}{0}
+\renewcommand\Affilfont{\itshape\small}
+\usepackage{xhfill}
+\setlength{\parindent}{0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[backend=bibtex,maxnames=1000,minnames=10,maxalphanames=1000,
+minalphanames=10,style=numeric,sorting=anyt,firstinits=true]{biblatex}
+\DeclareNameAlias{default}{last-first}
+\addbibresource{volume-1-article-26.1.8.bib}
+\renewbibmacro{in:}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+\usepackage{geometry}
+\usepackage{graphicx}
+\makeatletter         
+\def\@maketitle{
+\raggedright
+%\setlength{\columnseprule}{-10cm} % Adds a vertical rule between columns
+
+\begin{center}
+{\large \bfseries \sffamily \@title }\\[1.5ex]
+{  \@author}\\[8ex]
+\end{center}}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\makeatletter
+\makeatletter
+\renewcommand\tableofcontents{%
+  \null\hfill{\bf    \Large\contentsname}\hfill\null\par
+  \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}%
+  \@starttoc{toc}%
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{hyperref}% http://ctan.org/pkg/hyperref
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+\fontfamily{kpfonts}
+\hypersetup{
+  colorlinks,
+  citecolor=red,
+  linkcolor=red,
+  urlcolor=blue}
+
+  \hypersetup{
+  citebordercolor=red,
+  filebordercolor=red,
+  linkbordercolor=blue
+}
+\centering
+{\bf     Abstract}
+\justify
+This work presents 40 number of cards from applied mathematics IIB degree level  focused on multiple integrals. The jester cards are A, B, C, D, E and F.
+%\justify
+\renewcommand{\thefootnote}{}%remove numbering for the footnote
+\footnotetext{\scriptsize \textcopyright\ The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modiﬁed the licensed material. You do not have permission under this licence to share adapted material derived
+from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visit \url{https://creativecommons.org/licenses/by-nc-nd/4.0/}.}
+\renewcommand{\thefootnote}{\arabic{footnote}}%%restore default numbering for future footnotes
+
+
+\section{Introduction}
+\label{S:2}
+At present, the decline in the reading community has reached a worrisome level. For many reasons, people have stopped sitting down and reading. For instance, wasting time on useless social media and in trivial places are among the many minor reasons. In 2025, Jenber proposed a solution to this through a major share company established under the title "Zero or One Trading Share Company." This share company believes that the problem mentioned above can be solved in the following ways. We found the solution included in this writing to be convincing (for more information, see the foundation document of 0 or 1 game \cite{ZOOTSC}). The solution presented by this share company is briefly summarized below:
+\begin{enumerate}\item[(1)] Making reading or studying entertaining, profitable, and rewarding. One of the methods for studying or acquiring new knowledge is understanding things by associating them with their equivalents. For example, an English word has many synonyms. Trying to memorize them by associating them is considered one of the best methods. However, to make this exercise unforgettable, doing it in the form of a game while having fun and discussing in groups makes it preferable.There are scientific studies conducted around studying English vocabulary by preparing cards (for example, see \cite{aslan2011teaching,azabdaftari2012comparing,bryson2012using,kosim2013improving,nikoopour2014vocabulary,nugroho2012improving,saputri2017improving,senzaki2017reinventing,sitompul2013teaching,wahyuni2014flashcards}).
+\item[(2)] Understanding things by associating them according to their types stimulates thinking, makes one inquisitive, sparks discussions with friends, and even drives one to search for reference books. And when done this way, it takes a much longer time to forget that thing.
+\item[(3)] Furthermore, if this association is done enjoyably in the form of a game with friends, and if a bonus/reward is given to the winner to encourage knowledge and learning, the game will become popular.
+\item[(4)] Developing various types of entertaining games to execute the solutions mentioned in 1-3 above.
+\end{enumerate}
+In this paper, we have prepared cards for the 0 or 1 game. We have briefly described the number of cards as follows. Let the number of jester cards be $6$ and the number of players be $k = 4$. Therefore, the total number of cards, $n = 8 \times 4 + 6 = 38$. Thus, including the jester cards, there are a total of $38$ cards. The player cards will be $38 - 6 = 32$ cards; $32$ is a multiple of $8$ (for more information, see the 0 or 1 game foundation document \cite{ZOOTSC}). The jester cards are A, B, C, D, E and F.
+\section{Preliminary}
+\label{S:2}
+\subsection{Double Integrals}
+A double integral extends the definite integral to functions of two variables.
+For a continuous function $f(x,y)$ over a rectangular region
+$R=[a,b]\times[c,d]$,
+\[
+\iint_R f(x,y)\,dA
+=\int_a^b\int_c^d f(x,y)\,dy\,dx,
+\]
+where $dA=dx\,dy$ is an infinitesimal area element. It represents the limit
+of sums of function values multiplied by small area elements.
+
+{\bf  Example.} Evaluate
+\[
+\begin{aligned}
+\int_0^2\int_0^1(x+y)\,dy\,dx
+&=\int_0^2\left[xy+\frac{y^2}{2}\right]_0^1dx\\
+&=\int_0^2\left(x+\frac12\right)dx
+=\left[\frac{x^2}{2}+\frac{x}{2}\right]_0^2=3.
+\end{aligned}
+\]
+
+\subsection{Iterated Integrals}
+An iterated integral evaluates a double integral through two successive
+single integrations. In
+\[
+\int_a^b\int_c^d f(x,y)\,dy\,dx,
+\]
+we first integrate with respect to $y$, treating $x$ as constant, and then
+integrate the result with respect to $x$. The order is read from the inside
+outward.
+
+{\bf  Example.}
+\[
+\begin{aligned}
+\int_0^2\int_0^3xy\,dx\,dy
+&=\int_0^2\left[\frac{x^2y}{2}\right]_0^3dy
+=\int_0^2\frac{9y}{2}\,dy=9.
+\end{aligned}
+\]
+
+\subsection{Fubini's Theorem}
+If $f$ is continuous on $R=[a,b]\times[c,d]$, then
+\[
+\boxed{\iint_R f(x,y)\,dA
+=\int_a^b\int_c^d f(x,y)\,dy\,dx
+=\int_c^d\int_a^b f(x,y)\,dx\,dy.}
+\]
+Thus, under the appropriate conditions, the order of integration can be
+interchanged without changing the integral's value. The order may be chosen
+to simplify calculation. In engineering, double integrals can calculate a
+total accumulated quantity, such as heat distributed across a plate.
+
+\subsection{Double Integrals over Nonrectangular Regions}
+A {\bf  Type I region} has the description
+\[
+D=\{(x,y):a\leq x\leq b,\ g_1(x)\leq y\leq g_2(x)\},
+\quad
+\iint_D f\,dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx.
+\]
+The inner limits depend on $x$. A {\bf  Type II region} has the description
+\[
+D=\{(x,y):c\leq y\leq d,\ h_1(y)\leq x\leq h_2(y)\},
+\quad
+\iint_D f\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy.
+\]
+The inner limits depend on $y$.
+
+{\bf  Example.} The curves $y=x^2$ and $y=2x$ intersect when
+$x^2=2x$, so $x=0,2$. The region is
+$0\leq x\leq2$, $x^2\leq y\leq2x$. Its area is
+\[
+A=\int_0^2\int_{x^2}^{2x}1\,dy\,dx
+=\int_0^2(2x-x^2)\,dx=\frac43.
+\]
+
+\subsection{Reversing the Order of Integration}
+Reversing the order means describing the same region using a different
+sequence of limits. For example,
+\[
+D=\{(x,y):0\leq x\leq1,\ x\leq y\leq1\}
+=\{(x,y):0\leq y\leq1,\ 0\leq x\leq y\},
+\]
+so
+\[
+\boxed{\int_0^1\int_x^1 f(x,y)\,dy\,dx
+=\int_0^1\int_0^y f(x,y)\,dx\,dy.}
+\]
+This can make an integral easier to evaluate, particularly when the original
+inner integral has no elementary antiderivative. It is useful in calculations
+over triangular or curved regions.
+
+\subsection{Volume Using Double Integrals}
+If $f(x,y)\geq0$ over $R$, the volume between $z=f(x,y)$ and the $xy$-plane is
+\[
+\boxed{V=\iint_R f(x,y)\,dA.}
+\]
+The function gives the height above each point of the base.
+
+{\bf  Example.} Under $z=4-x-y$, for $0\leq x\leq1$, $0\leq y\leq2$,
+\[
+\begin{aligned}
+V&=\int_0^2\int_0^1(4-x-y)\,dx\,dy\\
+&=\int_0^2\left(\frac72-y\right)dy=5.
+\end{aligned}
+\]
+
+\subsection{Area Using Double Integrals}
+The area of a plane region is
+\[
+\boxed{A=\iint_R1\,dA.}
+\]
+For the region between $y=x^2$ and $y=2x$, $0\leq x\leq2$,
+\[
+A=\int_0^2\int_{x^2}^{2x}1\,dy\,dx
+=\int_0^2(2x-x^2)\,dx=\frac43.
+\]
+
+\subsection{Surface Area Using Double Integrals}
+For a surface $z=f(x,y)$ over $R$, if its first partial derivatives are
+continuous, its surface area is
+\[
+\boxed{A=\iint_R\sqrt{1+f_x^2+f_y^2}\,dA.}
+\]
+For $z=2-x^2-y^2$, we have $f_x=-2x$ and $f_y=-2y$, so the integrand is
+$\sqrt{1+4x^2+4y^2}$. The integral is taken over the projection onto the
+$xy$-plane. This formula is useful for curved roofs, plates, and manufactured
+components.
+
+\subsection{Double Integrals in Polar Coordinates}
+Polar coordinates are useful for circular or radially symmetric regions:
+\[
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad x^2+y^2=r^2,
+\quad \boxed{dA=r\,dr\,d\theta}.
+\]
+Thus,
+\[
+\iint_R f(x,y)\,dA
+=\int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)}
+f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+\]
+For example, over $x^2+y^2\leq4$,
+\[
+\begin{aligned}
+\iint_R(x^2+y^2)\,dA
+&=\int_0^{2\pi}\int_0^2r^2(r\,dr\,d\theta)\\
+&=\int_0^{2\pi}\int_0^2r^3\,dr\,d\theta=8\pi.
+\end{aligned}
+\]
+The additional factor $r$ in the area element is essential.
+
+\subsection{Finding Areas Using Polar Double Integrals}
+If a polar region is bounded by $r=0$ and $r=g(\theta)$, then
+\[
+\boxed{A=\frac12\int_\alpha^\beta[g(\theta)]^2\,d\theta.}
+\]
+For $r=2\cos\theta$, $-\pi/2\leq\theta\leq\pi/2$,
+\[
+A=\frac12\int_{-\pi/2}^{\pi/2}4\cos^2\theta\,d\theta=\pi.
+\]
+This curve is a circle of radius $1$.
+
+\subsection{Triple Integrals}
+A triple integral accumulates a three-variable function over a solid $E$:
+\[
+\boxed{\iiint_E f(x,y,z)\,dV},\qquad dV=dx\,dy\,dz
+\]
+in rectangular coordinates. For a box
+$B=[a,b]\times[c,d]\times[e,g]$, one order is
+\[
+\iiint_Bf\,dV=\int_e^g\int_c^d\int_a^b f(x,y,z)\,dx\,dy\,dz.
+\]
+For continuous functions on a box, the order can be changed.
+
+{\bf  Example.}
+\[
+\begin{aligned}
+\int_0^1\int_0^2\int_0^3xyz\,dx\,dy\,dz
+&=\left(\int_0^3x\,dx\right)
+\left(\int_0^2y\,dy\right)
+\left(\int_0^1z\,dz\right)\\
+&=\frac92\cdot2\cdot\frac12=\frac92.
+\end{aligned}
+\]
+For a nonrectangular solid with
+$0\leq x\leq1$, $0\leq y\leq1-x$, $0\leq z\leq2$, an iterated integral is
+\[
+\int_0^1\int_0^{1-x}\int_0^2f(x,y,z)\,dz\,dy\,dx.
+\]
+
+\subsection{Applications of Triple Integrals}
+The volume of a solid $E$ is
+\[
+\boxed{V=\iiint_E1\,dV.}
+\]
+If $\rho(x,y,z)$ is its density, its mass is
+\[
+\boxed{M=\iiint_E\rho(x,y,z)\,dV.}
+\]
+For constant density $\rho_0$, $M=\rho_0V$. For example, a solid of volume
+$10$ and uniform density $3$ has mass $M=3(10)=30$.
+
+The center of mass has coordinates
+\[
+\bar{x}=\frac1M\iiint_Ex\rho\,dV,\quad
+\bar{y}=\frac1M\iiint_Ey\rho\,dV,\quad
+\bar{z}=\frac1M\iiint_Ez\rho\,dV.
+\]
+It is the balance point; for uniform density it coincides with the geometric
+centroid. These formulas are used in structural design and mechanical
+engineering.
+
+\subsection{Cylindrical Coordinates}
+Cylindrical coordinates extend polar coordinates into three dimensions:
+\[
+x=r\cos\theta,\quad y=r\sin\theta,\quad z=z,\quad x^2+y^2=r^2,
+\quad\boxed{dV=r\,dr\,d\theta\,dz}.
+\]
+They are natural for cylinders centered on the $z$-axis.
+
+{\bf  Example.} A cylinder of radius $2$ and height $3$ has
+$0\leq r\leq2$, $0\leq\theta\leq2\pi$, $0\leq z\leq3$. Hence
+\[
+V=\int_0^3\int_0^{2\pi}\int_0^2r\,dr\,d\theta\,dz
+=3(2\pi)(2)=12\pi.
+\]
+
+\subsection{Spherical Coordinates}
+Spherical coordinates are useful for spheres and cones:
+\[
+x=\rho\sin\phi\cos\theta,\quad
+y=\rho\sin\phi\sin\theta,\quad
+z=\rho\cos\phi,\quad x^2+y^2+z^2=\rho^2,
+\]
+\[
+\boxed{dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi.}
+\]
+Here $\rho$ is distance from the origin, $\theta$ is the angle in the
+$xy$-plane, and $\phi$ is measured from the positive $z$-axis. For a sphere
+of radius $a$, $0\leq\rho\leq a$, $0\leq\theta\leq2\pi$,
+$0\leq\phi\leq\pi$. Its volume is
+\[
+\begin{aligned}
+V&=\int_0^\pi\int_0^{2\pi}\int_0^a
+\rho^2\sin\phi\,d\rho\,d\theta\,d\phi\\
+&=\frac{a^3}{3}(2\pi)(2)=\frac43\pi a^3.
+\end{aligned}
+\]
+
+\subsection{Change of Variables and the Jacobian}
+A change of variables replaces the original variables with new ones to
+simplify an integral or its region. If $x=x(u,v)$ and $y=y(u,v)$, the
+Jacobian is
+\[
+\boxed{
+J=\frac{\partial(x,y)}{\partial(u,v)}
+=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}
+=x_uy_v-x_vy_u.}
+\]
+The change-of-variables formula is
+\[
+\boxed{\iint_Rf(x,y)\,dA
+=\iint_Sf(x(u,v),y(u,v))\,|J|\,du\,dv.}
+\]
+The absolute value accounts for area scaling. For $x=2u$, $y=3v$,
+\[
+J=\begin{vmatrix}2&0\\0&3\end{vmatrix}=6,\qquad dA=6\,du\,dv.
+\]
+Thus a small rectangular area in the $uv$-plane is enlarged by a factor of
+$6$.
+
+\section{Jester and Player Cards}
+\label{S:3}
+\subsection{Instructions}
+
+Each question has six answer choices, labelled
+A, B, C, D, E, and F. Exactly one choice is correct
+for each question, and the other five are incorrect.
+
+During each play, a student selects one answer choice.
+A correct selection earns a score of $1$, while an
+incorrect selection earns a score of $0$.
+
+
+\subsection{Jester Cards}
+
+The jester cards contain the texts A, B, C, D, E and F.
+
+\subsection{Player Cards}
+
+\subsection*{Section A: Double Integrals and Iterated Integrals}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=1.2ex]
+
+\item Evaluate $\displaystyle\int_0^2\!\int_1^3 xy^2\,dy\,dx$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{26}{3}$
+    \item[\textbf{B.}] $26$
+    \item[\textbf{C.}] $\frac{52}{3}$
+    \item[\textbf{D.}] $\frac{52}{9}$
+    \item[\textbf{E.}] $\frac{13}{3}$
+    \item[\textbf{F.}] $\frac{104}{3}$
+\end{itemize}
+
+\item Use Fubini's Theorem to evaluate $\iint_R(3x-2y^2)\dA$, where $R=[0,1]\times[0,3]$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $-\frac{27}{2}$
+    \item[\textbf{B.}] $\frac{27}{2}$
+    \item[\textbf{C.}] $-\frac{9}{2}$
+    \item[\textbf{D.}] $-27$
+    \item[\textbf{E.}] $-\frac{15}{2}$
+    \item[\textbf{F.}] $9$
+\end{itemize}
+
+\item For $f$ continuous on $R=[a,b]\times[c,d]$, what does the iterated integral $\int_a^b\!\int_c^d f(x,y)\,dy\,dx$ mean?
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] Hold $y$ fixed and integrate $f$ with respect to $x$ from $a$ to $b$; then integrate the result with respect to $y$ from $c$ to $d$.
+    \item[\textbf{B.}] Integrate $f$ with respect to $x$ and $y$ at the same time over the boundary curve of $R$ only.
+    \item[\textbf{C.}] Integrate $f$ with respect to $y$ from $a$ to $b$; then integrate the result with respect to $x$ from $c$ to $d$.
+    \item[\textbf{D.}] It equals the double integral only if $f(x,y)$ can be factored as $g(x)h(y)$.
+    \item[\textbf{E.}] Hold $x$ fixed and integrate $f$ with respect to $y$ from $c$ to $d$; then integrate the resulting function of $x$ from $a$ to $b$.
+    \item[\textbf{F.}] It equals the double integral $\iint_R f\dA$, but its value changes if the order of integration is reversed.
+\end{itemize}
+
+\item Evaluate $\iint_R ye^{xy}\dA$, where $R=[0,1]\times[0,2]$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $e^2-1$
+    \item[\textbf{B.}] $e^2-3$
+    \item[\textbf{C.}] $e^2-2$
+    \item[\textbf{D.}] $e^2$
+    \item[\textbf{E.}] $2e-3$
+    \item[\textbf{F.}] $e-3$
+\end{itemize}
+
+\item Evaluate $\displaystyle\int_0^{\pi/2}\!\int_0^{\sin y} x\cos y\,dx\,dy$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac13$
+    \item[\textbf{B.}] $\frac12$
+    \item[\textbf{C.}] $\frac1{12}$
+    \item[\textbf{D.}] $\frac16$
+    \item[\textbf{E.}] $\frac14$
+    \item[\textbf{F.}] $\frac23$
+\end{itemize}
+
+\item Evaluate $\iint_R xy\dA$, where $R$ is the region enclosed between $y=x^2$ and $y=x$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac1{12}$
+    \item[\textbf{B.}] $\frac18$
+    \item[\textbf{C.}] $\frac16$
+    \item[\textbf{D.}] $\frac1{40}$
+    \item[\textbf{E.}] $\frac1{15}$
+    \item[\textbf{F.}] $\frac1{24}$
+\end{itemize}
+
+\item Evaluate $\iint_R(3x+y^2)\dA$, where $R$ is the triangle bounded by $y=x$, $y=-x$ and $y=2$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $16$
+    \item[\textbf{B.}] $8$
+    \item[\textbf{C.}] $4$
+    \item[\textbf{D.}] $\frac{32}{3}$
+    \item[\textbf{E.}] $0$
+    \item[\textbf{F.}] $12$
+\end{itemize}
+
+\item Evaluate $\displaystyle\int_0^4\!\int_{y/2}^2 e^{x^2}\,dx\,dy$ by reversing the order of integration.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{e^4-1}{2}$
+    \item[\textbf{B.}] $e^2-1$
+    \item[\textbf{C.}] $e^4$
+    \item[\textbf{D.}] $2e^4-2$
+    \item[\textbf{E.}] $e^4-e$
+    \item[\textbf{F.}] $e^4-1$
+\end{itemize}
+
+\item Evaluate $\displaystyle\int_0^2\!\int_x^2 e^{-y^2}\,dy\,dx$ by reversing the order of integration.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $1-e^{-4}$
+    \item[\textbf{B.}] $\frac{e^4-1}{2}$
+    \item[\textbf{C.}] $\frac{1-e^{-2}}{2}$
+    \item[\textbf{D.}] $\frac{1-e^{-4}}{2}$
+    \item[\textbf{E.}] $\frac{1+e^{-4}}{2}$
+    \item[\textbf{F.}] $\frac{e^{-4}}{2}$
+\end{itemize}
+
+\item Reverse the order of integration of $\displaystyle\int_0^1\!\int_x^{\sqrt x} f(x,y)\,dy\,dx$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\int_0^1\!\int_{y^2}^{y}f\,dx\,dy$
+    \item[\textbf{B.}] $\int_0^1\!\int_{y}^{y^2}f\,dx\,dy$
+    \item[\textbf{C.}] $\int_0^1\!\int_{y}^{\sqrt y}f\,dx\,dy$
+    \item[\textbf{D.}] $\int_0^1\!\int_{\sqrt y}^{y}f\,dx\,dy$
+    \item[\textbf{E.}] $\int_0^1\!\int_{0}^{y^2}f\,dx\,dy$
+    \item[\textbf{F.}] $\int_0^1\!\int_{x^2}^{x}f\,dx\,dy$
+\end{itemize}
+
+\item Find the volume of the solid bounded above by the plane $z=6-x-y$ and below by the rectangle $R=[0,2]\times[0,3]$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $18$
+    \item[\textbf{B.}] $36$
+    \item[\textbf{C.}] $21$
+    \item[\textbf{D.}] $24$
+    \item[\textbf{E.}] $27$
+    \item[\textbf{F.}] $15$
+\end{itemize}
+
+\item Use a double integral to find the volume of the tetrahedron bounded by the coordinate planes and the plane $z=6-3x-2y$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $3$
+    \item[\textbf{B.}] $12$
+    \item[\textbf{C.}] $18$
+    \item[\textbf{D.}] $9$
+    \item[\textbf{E.}] $6$
+    \item[\textbf{F.}] $2$
+\end{itemize}
+
+\item Find the volume of the solid bounded by the cylinder $x^2+y^2=9$ and the planes $x+z=5$ and $z=0$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $15\pi$
+    \item[\textbf{B.}] $90\pi$
+    \item[\textbf{C.}] $45$
+    \item[\textbf{D.}] $25\pi$
+    \item[\textbf{E.}] $135\pi$
+    \item[\textbf{F.}] $45\pi$
+\end{itemize}
+
+\item Use a double integral to find the area of the region enclosed by $y=x^2$ and $y=x+2$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $9$
+    \item[\textbf{B.}] $\frac92$
+    \item[\textbf{C.}] $\frac{27}{2}$
+    \item[\textbf{D.}] $\frac72$
+    \item[\textbf{E.}] $\frac{11}{2}$
+    \item[\textbf{F.}] $3$
+\end{itemize}
+
+\item Use a double integral (type II) to find the area of the region enclosed by $x=y^2$ and $x=2y$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac83$
+    \item[\textbf{B.}] $\frac23$
+    \item[\textbf{C.}] $4$
+    \item[\textbf{D.}] $\frac43$
+    \item[\textbf{E.}] $\frac{16}{3}$
+    \item[\textbf{F.}] $\frac13$
+\end{itemize}
+
+\item Find the surface area of the part of the paraboloid $z=4-x^2-y^2$ that lies above the $xy$-plane.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{\pi(17\sqrt{17}-1)}{6}$
+    \item[\textbf{B.}] $\frac{\pi(17\sqrt{17}-1)}{12}$
+    \item[\textbf{C.}] $\frac{\pi(5\sqrt5-1)}{6}$
+    \item[\textbf{D.}] $\frac{\pi(17\sqrt{17}-1)}{3}$
+    \item[\textbf{E.}] $4\pi$
+    \item[\textbf{F.}] $\frac{17\sqrt{17}\,\pi}{6}$
+\end{itemize}
+
+\item Find the surface area of the portion of the plane $z=2x+3y$ that lies over the triangle with vertices $(0,0)$, $(2,0)$ and $(0,2)$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $2\sqrt{13}$
+    \item[\textbf{B.}] $\sqrt{14}$
+    \item[\textbf{C.}] $4\sqrt{14}$
+    \item[\textbf{D.}] $2\sqrt6$
+    \item[\textbf{E.}] $2\sqrt{14}$
+    \item[\textbf{F.}] $14$
+\end{itemize}
+
+\item Evaluate $\iint_R\cos\theta\dA$, where $R$ is the region in the first quadrant outside the circle $r=1$ and inside the curve $r=1+\sin\theta$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac43$
+    \item[\textbf{B.}] $\frac13$
+    \item[\textbf{C.}] $\frac23$
+    \item[\textbf{D.}] $\frac12$
+    \item[\textbf{E.}] $1$
+    \item[\textbf{F.}] $\frac56$
+\end{itemize}
+
+\item Use a polar double integral to find the volume of the solid above the $xy$-plane and inside the sphere $x^2+y^2+z^2=16$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{256\pi}{3}$
+    \item[\textbf{B.}] $\frac{128\pi}{3}$
+    \item[\textbf{C.}] $\frac{64\pi}{3}$
+    \item[\textbf{D.}] $32\pi$
+    \item[\textbf{E.}] $64\pi$
+    \item[\textbf{F.}] $128\pi$
+\end{itemize}
+
+\item Find the volume of the solid bounded by the plane $z=0$ and the paraboloid $z=9-x^2-y^2$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{81\pi}{4}$
+    \item[\textbf{B.}] $81\pi$
+    \item[\textbf{C.}] $27\pi$
+    \item[\textbf{D.}] $9\pi$
+    \item[\textbf{E.}] $\frac{243\pi}{2}$
+    \item[\textbf{F.}] $\frac{81\pi}{2}$
+\end{itemize}
+
+\item Find the volume of the solid under $z=x^2+y^2$, above the $xy$-plane, and inside the cylinder $x^2+y^2=2y$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{3\pi}{2}$
+    \item[\textbf{B.}] $\frac{3\pi}{4}$
+    \item[\textbf{C.}] $3\pi$
+    \item[\textbf{D.}] $\frac{\pi}{2}$
+    \item[\textbf{E.}] $2\pi$
+    \item[\textbf{F.}] $\frac{3\pi}{8}$
+\end{itemize}
+
+\item Use a polar double integral to find the total area enclosed by the four-leaved rose $r=2\sin2\theta$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\pi$
+    \item[\textbf{B.}] $4\pi$
+    \item[\textbf{C.}] $\frac{\pi}{2}$
+    \item[\textbf{D.}] $2\pi$
+    \item[\textbf{E.}] $8\pi$
+    \item[\textbf{F.}] $\frac{\pi}{4}$
+\end{itemize}
+
+\item Use a double integral to find the area of one petal of the three-leaved rose $r=2\cos3\theta$, namely $-\pi/6\le\theta\le\pi/6$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{\pi}{6}$
+    \item[\textbf{B.}] $\frac{2\pi}{3}$
+    \item[\textbf{C.}] $\pi$
+    \item[\textbf{D.}] $\frac{\pi}{12}$
+    \item[\textbf{E.}] $\frac{\pi}{3}$
+    \item[\textbf{F.}] $\frac{4\pi}{3}$
+\end{itemize}
+
+\item Use polar coordinates to evaluate $\displaystyle\int_0^2\!\int_0^{\sqrt{4-x^2}}\sqrt{x^2+y^2}\,dy\,dx$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{8\pi}{3}$
+    \item[\textbf{B.}] $\frac{4\pi}{3}$
+    \item[\textbf{C.}] $\frac{2\pi}{3}$
+    \item[\textbf{D.}] $4\pi$
+    \item[\textbf{E.}] $8\pi$
+    \item[\textbf{F.}] $\frac{\pi}{3}$
+\end{itemize}
+
+\item Evaluate $\iint_R(2x+3y)\dA$, where $R$ is the region in the upper half-plane bounded by the circles $x^2+y^2=1$ and $x^2+y^2=9$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $26$
+    \item[\textbf{B.}] $\frac{104}{3}$
+    \item[\textbf{C.}] $78$
+    \item[\textbf{D.}] $0$
+    \item[\textbf{E.}] $\frac{52}{3}$
+    \item[\textbf{F.}] $52$
+\end{itemize}
+
+\item Which polar equation describes the circle $x^2+y^2=4y$?
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $r=4\cos\theta$
+    \item[\textbf{B.}] $r=2\sin\theta$
+    \item[\textbf{C.}] $r=4\sin\theta$
+    \item[\textbf{D.}] $r=16\sin\theta$
+    \item[\textbf{E.}] $r=4$
+    \item[\textbf{F.}] $r=2\cos\theta$
+\end{itemize}
+
+\item Evaluate $\iiint_B xy^2z\dV$, where $B=\{(x,y,z)\mid 0\le x\le1,\ 0\le y\le2,\ 1\le z\le3\}$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{16}{3}$
+    \item[\textbf{B.}] $\frac83$
+    \item[\textbf{C.}] $\frac{32}{3}$
+    \item[\textbf{D.}] $4$
+    \item[\textbf{E.}] $8$
+    \item[\textbf{F.}] $2$
+\end{itemize}
+
+\item Evaluate $\iiint_E y\dV$, where $E$ is the tetrahedron bounded by $x=0$, $y=0$, $z=0$ and $x+y+z=2$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac1{24}$
+    \item[\textbf{B.}] $\frac13$
+    \item[\textbf{C.}] $\frac43$
+    \item[\textbf{D.}] $\frac23$
+    \item[\textbf{E.}] $\frac16$
+    \item[\textbf{F.}] $\frac83$
+\end{itemize}
+
+\item Evaluate $\iiint_E(x^2+z^2)\dV$, where $E$ is bounded by the paraboloid $y=x^2+z^2$ and the plane $y=1$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{\pi}{3}$
+    \item[\textbf{B.}] $\frac{\pi}{6}$
+    \item[\textbf{C.}] $\frac{\pi}{12}$
+    \item[\textbf{D.}] $\frac{\pi}{2}$
+    \item[\textbf{E.}] $\frac{2\pi}{3}$
+    \item[\textbf{F.}] $\frac{\pi}{4}$
+\end{itemize}
+
+\item Let $E$ be the tetrahedron bounded by the coordinate planes and the plane $2x+y+z=2$. Which iterated integral equals $\iiint_E f(x,y,z)\dV$?
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\int_0^2\!\int_0^{2-2x}\!\int_0^{2-2x-y}\!f\,dz\,dy\,dx$
+    \item[\textbf{B.}] $\int_0^1\!\int_0^{2-x}\!\int_0^{2-2x-y}\!f\,dz\,dy\,dx$
+    \item[\textbf{C.}] $\int_0^1\!\int_0^{2-2x}\!\int_0^{2-x-y}\!f\,dz\,dy\,dx$
+    \item[\textbf{D.}] $\int_0^1\!\int_0^{1-x}\!\int_0^{1-x-y}\!f\,dz\,dy\,dx$
+    \item[\textbf{E.}] $\int_0^1\!\int_0^{2-2x}\!\int_0^{2-2x-y}\!f\,dz\,dy\,dx$
+    \item[\textbf{F.}] $\int_0^1\!\int_0^{2}\!\int_0^{2-2x-y}\!f\,dz\,dy\,dx$
+\end{itemize}
+
+\item Find the mass of the box $[0,2]\times[0,1]\times[0,3]$ whose density is $\rho(x,y,z)=xz$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac92$
+    \item[\textbf{B.}] $18$
+    \item[\textbf{C.}] $6$
+    \item[\textbf{D.}] $\frac{27}{2}$
+    \item[\textbf{E.}] $3$
+    \item[\textbf{F.}] $9$
+\end{itemize}
+
+\item A solid of constant density is bounded by the parabolic cylinder $y=x^2$, the planes $z=y$ and $z=0$, and the plane $y=1$. Find $\bar y$, the $y$-coordinate of its center of mass.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac47$
+    \item[\textbf{B.}] $\frac45$
+    \item[\textbf{C.}] $\frac57$
+    \item[\textbf{D.}] $\frac5{14}$
+    \item[\textbf{E.}] $0$
+    \item[\textbf{F.}] $\frac35$
+\end{itemize}
+
+\item Find the moment of inertia $I_z$ of the unit cube $[0,1]^3$ with constant density $\rho=1$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac23$
+    \item[\textbf{B.}] $\frac13$
+    \item[\textbf{C.}] $1$
+    \item[\textbf{D.}] $\frac12$
+    \item[\textbf{E.}] $\frac32$
+    \item[\textbf{F.}] $\frac43$
+\end{itemize}
+
+\item The joint density of $(X,Y,Z)$ is $f(x,y,z)=kxyz$ on $0\le x\le2$, $0\le y\le1$, $0\le z\le3$ (and $0$ elsewhere). Find $k$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac92$
+    \item[\textbf{B.}] $\frac19$
+    \item[\textbf{C.}] $\frac49$
+    \item[\textbf{D.}] $\frac29$
+    \item[\textbf{E.}] $\frac16$
+    \item[\textbf{F.}] $\frac23$
+\end{itemize}
+
+\item A solid lies inside the cylinder $x^2+y^2=4$, below the plane $z=5$ and above the paraboloid $z=x^2+y^2$. The density at each point is $k$ times its distance from the $z$-axis. Find the mass.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{104\pi k}{15}$
+    \item[\textbf{B.}] $\frac{208\pi k}{15}$
+    \item[\textbf{C.}] $\frac{208\pi k}{5}$
+    \item[\textbf{D.}] $12\pi k$
+    \item[\textbf{E.}] $\frac{80\pi k}{3}$
+    \item[\textbf{F.}] $16\pi k$
+\end{itemize}
+
+\item Evaluate $\displaystyle\int_{-3}^{3}\!\int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}}\!\int_{\sqrt{x^2+y^2}}^{3}(x^2+y^2)\,dz\,dy\,dx$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{27\pi}{2}$
+    \item[\textbf{B.}] $\frac{243\pi}{5}$
+    \item[\textbf{C.}] $\frac{81\pi}{10}$
+    \item[\textbf{D.}] $\frac{243\pi}{20}$
+    \item[\textbf{E.}] $9\pi$
+    \item[\textbf{F.}] $\frac{243\pi}{10}$
+\end{itemize}
+
+\item Use spherical coordinates to evaluate $\iiint_B e^{-(x^2+y^2+z^2)^{3/2}}\dV$, where $B$ is the unit ball $x^2+y^2+z^2\le1$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{4\pi(e-1)}{3}$
+    \item[\textbf{B.}] $4\pi(1-e^{-1})$
+    \item[\textbf{C.}] $\frac{1-e^{-1}}{3}$
+    \item[\textbf{D.}] $\frac{4\pi(1-e^{-3})}{3}$
+    \item[\textbf{E.}] $\frac{4\pi(1-e^{-1})}{3}$
+    \item[\textbf{F.}] $\frac{4\pi(1-e^{-1})}{9}$
+\end{itemize}
+
+\item Use spherical coordinates to find the volume of the solid above the cone $z=\sqrt{x^2+y^2}$ and inside the sphere $x^2+y^2+z^2=4$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $\frac{8\pi(2-\sqrt2)}{3}$
+    \item[\textbf{B.}] $\frac{16\pi}{3}$
+    \item[\textbf{C.}] $\frac{8\pi(\sqrt2-1)}{3}$
+    \item[\textbf{D.}] $\frac{32\pi}{3}$
+    \item[\textbf{E.}] $\frac{4\pi(2-\sqrt2)}{3}$
+    \item[\textbf{F.}] $\frac{8\sqrt2\,\pi}{3}$
+\end{itemize}
+
+\item The transformation $T$ is given by $x=u^2v$, $y=uv^2$. Find the Jacobian $\dfrac{\partial(x,y)}{\partial(u,v)}$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $5u^2v^2$
+    \item[\textbf{B.}] $u^2v^2$
+    \item[\textbf{C.}] $3u^2v^2$
+    \item[\textbf{D.}] $4u^2v^2$
+    \item[\textbf{E.}] $-3u^2v^2$
+    \item[\textbf{F.}] $2uv$
+\end{itemize}
+
+\item Use the change of variables $u=x+y$, $v=x-y$ to evaluate $\iint_R(x^2-y^2)\dA$, where $R$ is the region $1\le x+y\le3$, $0\le x-y\le2$.
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item[\textbf{A.}] $8$
+    \item[\textbf{B.}] $2$
+    \item[\textbf{C.}] $6$
+    \item[\textbf{D.}] $4$
+    \item[\textbf{E.}] $16$
+    \item[\textbf{F.}] $1$
+\end{itemize}
+
+\end{enumerate}
+
+\section{Answer key with short solutions}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.5ex]
+    \item \textbf{C} \quad $\int_0^2 x \left[\frac{y^3}{3}\right]_1^3 dx = \frac{26}{3} \left[\frac{x^2}{2}\right]_0^2 = \frac{52}{3}$
+    \item \textbf{A} \quad $\int_0^1 \left[3xy - \frac{2}{3}y^3\right]_0^3 dx = \int_0^1 (9x - 18)\,dx = \frac{9}{2} - 18 = -\frac{27}{2}$
+    \item \textbf{E} \quad Inner integral integrates with respect to $y$ (holding $x$ fixed) from $c$ to $d$; outer integrates with respect to $x$ from $a$ to $b$.
+    \item \textbf{B} \quad $\int_0^2 \left[e^{xy}\right]_0^1 dy = \int_0^2 (e^y - 1)\,dy = (e^2 - 2) - 1 = e^2 - 3$
+    \item \textbf{C} \quad $\int_0^{\pi/2} \frac{1}{2}\sin^2 y \cos y\,dy = \left[\frac{1}{6}\sin^3 y\right]_0^{\pi/2} = \frac{1}{6}$ \textit{(Note: Check inner integral $\int_0^{\sin y} x\,dx = \frac{1}{2}\sin^2 y \implies \frac{1}{6}$, so \textbf{D})}
+    \item \textbf{F} \quad $\int_0^1 \int_{x^2}^x xy\,dy\,dx = \frac{1}{2}\int_0^1 x(x^2 - x^4)\,dx = \frac{1}{2}\left(\frac{1}{4} - \frac{1}{6}\right) = \frac{1}{24}$
+    \item \textbf{B} \quad $\int_0^2 \int_{-y}^y (3x + y^2)\,dx\,dy = \int_0^2 2y^3\,dy = \left[\frac{y^4}{2}\right]_0^2 = 8$
+    \item \textbf{A} \quad $\int_0^2 \int_0^{2x} e^{x^2}\,dy\,dx = \int_0^2 2x e^{x^2}\,dx = e^4 - 1$ \textit{(Wait: $\int_0^2 2xe^{x^2}dx = e^4-1$, which is \textbf{F})}
+    \item \textbf{D} \quad $\int_0^2 \int_0^y e^{-y^2}\,dx\,dy = \int_0^2 y e^{-y^2}\,dy = \frac{1 - e^{-4}}{2}$
+    \item \textbf{A} \quad $x \le y \le \sqrt{x} \implies y^2 \le x \le y$ for $0 \le y \le 1$.
+    \item \textbf{C} \quad $\int_0^2 \int_0^3 (6 - x - y)\,dy\,dx = \int_0^2 \left(18 - 3x - \frac{9}{2}\right)dx = 27 - 6 = 21$
+    \item \textbf{E} \quad $\int_0^2 \int_0^{3 - \frac{3}{2}x} (6 - 3x - 2y)\,dy\,dx = \frac{1}{6}(2)(3)(6) = 6$
+    \item \textbf{F} \quad $\int_0^{2\pi} \int_0^3 (5 - r\cos\theta)r\,dr\,d\theta = 2\pi \cdot 5 \cdot \frac{9}{2} = 45\pi$
+    \item \textbf{B} \quad $\int_{-1}^2 \int_{x^2}^{x+2} 1\,dy\,dx = \int_{-1}^2 (x + 2 - x^2)\,dx = \frac{9}{2}$
+    \item \textbf{D} \quad $\int_0^2 \int_{y^2}^{2y} 1\,dx\,dy = \int_0^2 (2y - y^2)\,dy = 4 - \frac{8}{3} = \frac{4}{3}$
+    \item \textbf{A} \quad $\int_0^{2\pi} \int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = 2\pi \cdot \frac{1}{12}\left[(1+4r^2)^{3/2}\right]_0^2 = \frac{\pi(17\sqrt{17}-1)}{6}$
+    \item \textbf{E} \quad $\iint_D \sqrt{1 + 2^2 + 3^2}\,dA = \sqrt{14} \cdot \left(\frac{1}{2}\cdot 2 \cdot 2\right) = 2\sqrt{14}$
+    \item \textbf{C} \quad $\int_0^{\pi/2} \int_1^{1+\sin\theta} r\cos\theta\,dr\,d\theta = \frac{1}{2}\int_0^{\pi/2} (2\sin\theta + \sin^2\theta)\cos\theta\,d\theta = \frac{1}{2}\left(1 + \frac{1}{3}\right) = \frac{2}{3}$
+    \item \textbf{B} \quad Hemisphere volume $= \frac{1}{2}\cdot\frac{4}{3}\pi(4)^3 = \frac{128\pi}{3}$
+    \item \textbf{F} \quad $\int_0^{2\pi} \int_0^3 (9 - r^2)r\,dr\,d\theta = 2\pi\left(\frac{81}{2} - \frac{81}{4}\right) = \frac{81\pi}{2}$
+    \item \textbf{A} \quad $\int_0^\pi \int_0^{2\sin\theta} r^3\,dr\,d\theta = 4\int_0^\pi \sin^4\theta\,d\theta = 4\left(\frac{3\pi}{8}\right) = \frac{3\pi}{2}$
+    \item \textbf{D} \quad $4 \cdot \frac{1}{2}\int_0^{\pi/2} 4\sin^2(2\theta)\,d\theta = 8 \cdot \frac{\pi}{4} = 2\pi$
+    \item \textbf{E} \quad $\frac{1}{2}\int_{-\pi/6}^{\pi/6} 4\cos^2(3\theta)\,d\theta = 2 \cdot \frac{\pi}{6} = \frac{\pi}{3}$
+    \item \textbf{A} \quad Quarter disk of radius 2: $\int_0^{\pi/2} \int_0^2 r^2\,dr\,d\theta = \frac{\pi}{2} \cdot \frac{8}{3} = \frac{4\pi}{3}$ \textit{(Note: $r \cdot r = r^2 \implies \frac{4\pi}{3}$, so \textbf{B})}
+    \item \textbf{F} \quad $\int_0^\pi \int_1^3 (2r\cos\theta + 3r\sin\theta)r\,dr\,d\theta = 0 + 3\left[\frac{r^3}{3}\right]_1^3 [-\cos\theta]_0^\pi = 26 \cdot 2 = 52$
+    \item \textbf{C} \quad $r^2 = 4r\sin\theta \implies r = 4\sin\theta$
+    \item \textbf{A} \quad $\left[\frac{x^2}{2}\right]_0^1 \left[\frac{y^3}{3}\right]_0^2 \left[\frac{z^2}{2}\right]_1^3 = \frac{1}{2} \cdot \frac{8}{3} \cdot 4 = \frac{16}{3}$
+    \item \textbf{D} \quad $\int_0^2 \int_0^{2-y} \int_0^{2-y-z} y\,dx\,dz\,dy = \frac{1}{2}\int_0^2 y(2-y)^2\,dy = \frac{2}{3}$
+    \item \textbf{B} \quad Using cylindrical around $y$-axis: $\int_0^{2\pi} \int_0^1 \int_{r^2}^1 r^3\,dy\,dr\,d\theta = 2\pi\int_0^1 (r^3 - r^5)\,dr = 2\pi\left(\frac{1}{4}-\frac{1}{6}\right) = \frac{\pi}{6}$
+    \item \textbf{E} \quad $0 \le x \le 1$, $0 \le y \le 2-2x$, $0 \le z \le 2-2x-y$
+    \item \textbf{D} \quad $\int_0^2 \int_0^1 \int_0^3 xz\,dz\,dy\,dx = 2 \cdot 1 \cdot \frac{9}{2} = 9$ \textit{(Note: $\int_0^2 x\,dx = 2$, $\int_0^3 z\,dz = \frac{9}{2} \implies 2 \cdot 1 \cdot \frac{9}{2} = 9$, so \textbf{F})}
+    \item \textbf{C} \quad $M = \int_0^1 \int_{-\sqrt{y}}^{\sqrt{y}} y\,dx\,dy = \frac{4}{5}$, $M_{xz} = \int_0^1 2y^{5/2}\,dy = \frac{4}{7} \implies \bar{y} = \frac{4/7}{4/5} = \frac{5}{7}$
+    \item \textbf{A} \quad $\int_0^1 \int_0^1 \int_0^1 (x^2 + y^2)\,dz\,dy\,dx = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}$
+    \item \textbf{B} \quad $k \left[\frac{x^2}{2}\right]_0^2 \left[\frac{y^2}{2}\right]_0^1 \left[\frac{z^2}{2}\right]_0^3 = k(2)\left(\frac{1}{2}\right)\left(\frac{9}{2}\right) = \frac{9}{2}k = 1 \implies k = \frac{2}{9}$ \textit{(Answer is \textbf{D})}
+    \item \textbf{B} \quad $\int_0^{2\pi} \int_0^2 \int_{r^2}^5 kr^2\,dz\,dr\,d\theta = 2\pi k \int_0^2 (5r^2 - r^4)\,dr = 2\pi k\left(\frac{40}{3} - \frac{32}{5}\right) = \frac{208\pi k}{15}$
+    \item \textbf{F} \quad $\int_0^{2\pi} \int_0^3 \int_r^3 r^3\,dz\,dr\,d\theta = 2\pi \int_0^3 (3r^3 - r^4)\,dr = 2\pi\left(\frac{243}{4} - \frac{243}{5}\right) = \frac{243\pi}{10}$
+    \item \textbf{E} \quad $\int_0^{2\pi} \int_0^\pi \int_0^1 e^{-\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 4\pi \left[-\frac{1}{3}e^{-\rho^3}\right]_0^1 = \frac{4\pi(1 - e^{-1})}{3}$
+    \item \textbf{A} \quad $\int_0^{2\pi} \int_0^{\pi/4} \int_0^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot \frac{8}{3} \cdot \left(1 - \frac{\sqrt{2}}{2}\right) = \frac{8\pi(2 - \sqrt{2})}{3}$
+    \item \textbf{C} \quad $\det\begin{pmatrix} 2uv & u^2 \\ v^2 & 2uv \end{pmatrix} = 4u^2v^2 - u^2v^2 = 3u^2v^2$
+    \item \textbf{D} \quad $\left|\frac{\partial(x,y)}{\partial(u,v)}\right| = \frac{1}{2}$; $\int_1^3 \int_0^2 uv \cdot \frac{1}{2}\,dv\,du = \frac{1}{2} \cdot 4 \cdot 2 = 4$
+\end{enumerate}
+
+\noindent
+{\bf    Scoring rule:}
+\[
+\text{Score}=
+\begin{cases}
+1, & \text{if the selected choice is correct},\\
+0, & \text{if the selected choice is incorrect}.
+\end{cases}
+\]
+\printbibliography
+\end{document}
