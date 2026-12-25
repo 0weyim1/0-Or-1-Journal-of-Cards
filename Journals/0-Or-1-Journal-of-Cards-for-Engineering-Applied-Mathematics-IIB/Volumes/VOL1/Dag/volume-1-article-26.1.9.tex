@@ -1,0 +1,1001 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage[margin=1in,left=1in,includefoot]{geometry}
+\usepackage{longtable,booktabs}
+\usepackage{multicol}
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+ \usepackage{amsmath}
+ \usepackage{amsfonts}
+ \usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\everymath{\displaystyle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}%%palatino font for text
+\usepackage[euler-digits,euler-hat-accent]{eulervm}%euler for math font
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{ragged2e}%%%%%%%%%%%%%%for \justify
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{graphicx} % Required for including images
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[colorlinks=true]{hyperref}%
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fontspec}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheoremstyle{mystyle}%                % Name
+  {}%                                     % Space above
+  {}%                                     % Space below
+  {\itshape}%                             % Body font
+  {}%                                     % Indent amount
+  {\bf    series}%                            % Theorem head font
+  {.}%                                    % Punctuation after theorem head
+  { }%                                    % Space after theorem head, ' ', or \newline
+  {}%                                     % Theorem head spec (can be left empty, meaning `normal')
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{mystyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{solution}{Solution}
+\newtheorem{conclusion}{Conclusion}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\numberwithin{proposition}{section}
+\numberwithin{example}{section}
+\numberwithin{remark}{section}
+\numberwithin{lemma}{section}
+\numberwithin{corollary}{section}
+\numberwithin{definition}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\dA}{\,dA}
+\newcommand{\dV}{\,dV}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[shortlabels]{enumitem}
+\usepackage{soul}%%for highlighting texts and equations begin inside $$..\hl{some text here}
+\newcommand{\mathcolorbox}[2]{\colorbox{#1}{$\displaystyle #2$}}%%to highlight math equations which is inside \begin{equation}...\end{equation}
+\usepackage{authblk}
+\title{
+{\large Engineering Applied Mathematics IIB for Six Players with Six Number of Jester Cards on Sequence and Series--\href{https://play.0-or-1-games.workers.dev/0-Or-1-Games-for-Engineering-Studies/0-Or-1-Games-for-Engineering-Applied-Mathematics-IIB/0O1GFEAMIIB}{Level 9}}
+}
+\author[$~$]{\small Dagnachew Jenber}
+%\author[3,$*$]{Habtu Zegeye}
+%\author[1]{Mollalgn Haile Takele}
+%\author[4]{Abebe Regassa Tufa}
+% \affil[1]{ Department of Mathematics, Bahir Dar University, Bahir Dar, Ethiopia.}
+\affil[$~$]{Department of Mathematics, Addis Ababa Science and Technology University, Addis Ababa, Ethiopia.}
+%\affil[3]{Department of Mathematics, Botswana International University of Science and Technology, Private Bag 16, Palapye, Botswana.}
+%\affil[4]{Department of Mathematics, University of Botswana, Private Bag 00704 Gaborone, Botswana.}
+% \affil[$*$]{Corresponding author: Dagnachew Jenber, dagnachew.Jenber@aastu.edu.et}
+%\date{}                     %% if you don't need date to appear
+\setcounter{Maxaffil}{0}
+\renewcommand\Affilfont{\itshape\small}
+\usepackage{xhfill}
+\setlength{\parindent}{0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[backend=bibtex,maxnames=1000,minnames=10,maxalphanames=1000,
+minalphanames=10,style=numeric,sorting=anyt,firstinits=true]{biblatex}
+\DeclareNameAlias{default}{last-first}
+\addbibresource{volume-1-article-26.1.9.bib}
+\renewbibmacro{in:}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[tbtags]{amsmath}%%%%%https://tex.stackexchange.com/questions/368353/using-equation-split-how-can-i-ensure-that-only-the-last-equation-is-numbered%%%%
+\usepackage{geometry}
+\usepackage{graphicx}
+\makeatletter         
+\def\@maketitle{
+\raggedright
+%\setlength{\columnseprule}{-10cm} % Adds a vertical rule between columns
+
+\begin{center}
+{\large \bfseries \sffamily \@title }\\[1.5ex]
+{  \@author}\\[8ex]
+\end{center}}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\makeatletter
+\makeatletter
+\renewcommand\tableofcontents{%
+  \null\hfill{\bf    \Large\contentsname}\hfill\null\par
+  \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}%
+  \@starttoc{toc}%
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{hyperref}% http://ctan.org/pkg/hyperref
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+\fontfamily{kpfonts}
+\hypersetup{
+  colorlinks,
+  citecolor=red,
+  linkcolor=red,
+  urlcolor=blue}
+
+  \hypersetup{
+  citebordercolor=red,
+  filebordercolor=red,
+  linkbordercolor=blue
+}
+\centering
+{\bf     Abstract}
+\justify
+This work presents 48 number of cards from applied mathematics IIB degree level  focused on sequence and series. The jester cards are A, B, C, D, E and F.
+%\justify
+\renewcommand{\thefootnote}{}%remove numbering for the footnote
+\footnotetext{\scriptsize \textcopyright\ The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modiﬁed the licensed material. You do not have permission under this licence to share adapted material derived
+from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visit \url{https://creativecommons.org/licenses/by-nc-nd/4.0/}.}
+\renewcommand{\thefootnote}{\arabic{footnote}}%%restore default numbering for future footnotes
+
+
+\section{Introduction}
+\label{S:2}
+At present, the decline in the reading community has reached a worrisome level. For many reasons, people have stopped sitting down and reading. For instance, wasting time on useless social media and in trivial places are among the many minor reasons. In 2025, Jenber proposed a solution to this through a major share company established under the title "Zero or One Trading Share Company." This share company believes that the problem mentioned above can be solved in the following ways. We found the solution included in this writing to be convincing (for more information, see the foundation document of 0 or 1 game \cite{ZOOTSC}). The solution presented by this share company is briefly summarized below:
+\begin{enumerate}\item[(1)] Making reading or studying entertaining, profitable, and rewarding. One of the methods for studying or acquiring new knowledge is understanding things by associating them with their equivalents. For example, an English word has many synonyms. Trying to memorize them by associating them is considered one of the best methods. However, to make this exercise unforgettable, doing it in the form of a game while having fun and discussing in groups makes it preferable.There are scientific studies conducted around studying English vocabulary by preparing cards (for example, see \cite{aslan2011teaching,azabdaftari2012comparing,bryson2012using,kosim2013improving,nikoopour2014vocabulary,nugroho2012improving,saputri2017improving,senzaki2017reinventing,sitompul2013teaching,wahyuni2014flashcards}).
+\item[(2)] Understanding things by associating them according to their types stimulates thinking, makes one inquisitive, sparks discussions with friends, and even drives one to search for reference books. And when done this way, it takes a much longer time to forget that thing.
+\item[(3)] Furthermore, if this association is done enjoyably in the form of a game with friends, and if a bonus/reward is given to the winner to encourage knowledge and learning, the game will become popular.
+\item[(4)] Developing various types of entertaining games to execute the solutions mentioned in 1-3 above.
+\end{enumerate}
+In this paper, we have prepared cards for the 0 or 1 game. We have briefly described the number of cards as follows. Let the number of jester cards be $6$ and the number of players be $k = 6$. Therefore, the total number of cards, $n = 8 \times 6 + 6 = 54$. Thus, including the jester cards, there are a total of $54$ cards. The player cards will be $54 - 6 = 48$ cards; $48$ is a multiple of $8$ (for more information, see the 0 or 1 game foundation document \cite{ZOOTSC}). The jester cards are A, B, C, D, E and F.
+\section{Preliminary}
+\label{S:2}
+\subsection{Sequences}
+
+\subsubsection{Definition of a sequence}
+A sequence is a function whose domain is the positive integers (or a subset of them). It is commonly written as
+\[
+\{a_n\}_{n=1}^{\infty},
+\]
+where $a_n$ is the $n$th term.
+
+\textbf{Example.} If
+\[
+a_n=\frac{2n+1}{n+2},
+\]
+then
+\[
+a_1=1,\qquad a_2=\frac54,\qquad a_3=\frac75,\qquad
+a_4=\frac32.
+\]
+A sequence is an ordered list of terms; a series, by contrast, is formed by adding sequence terms.
+
+\subsubsection{Convergence and divergence of sequences}
+A sequence $\{a_n\}$ converges to $L$ if
+\[
+\lim_{n\to\infty}a_n=L
+\]
+for some finite real number $L$. If no finite limit exists, the sequence diverges. Divergence may occur through unbounded growth or oscillation.
+
+\textbf{Example.} For $a_n=(5n+2)/(2n-3)$,
+\[
+\lim_{n\to\infty}\frac{5n+2}{2n-3}
+=\lim_{n\to\infty}\frac{5+2/n}{2-3/n}
+=\frac52.
+\]
+Thus, the sequence converges to $5/2$. In contrast, $a_n=(-1)^n$ diverges because its terms oscillate between $-1$ and $1$.
+
+\subsubsection{Limit laws}
+If $\lim a_n=A$ and $\lim b_n=B$, then
+\[
+\lim(a_n+b_n)=A+B,\quad
+\lim(a_n-b_n)=A-B,\quad
+\lim(a_nb_n)=AB.
+\]
+If $B\ne0$, then
+\[
+\lim_{n\to\infty}\frac{a_n}{b_n}=\frac AB.
+\]
+
+\textbf{Example.}
+\[
+\lim_{n\to\infty}\left(
+\frac{3n+1}{n+2}+\frac{2n-1}{4n+3}\right)
+=3+\frac12=\frac72.
+\]
+
+\subsubsection{Squeeze theorem}
+If $a_n\le b_n\le c_n$ for all sufficiently large $n$, and
+\[
+\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=L,
+\]
+then $\lim_{n\to\infty}b_n=L$.
+
+\textbf{Example.} Since $0\le \sin^2 n\le1$,
+\[
+0\le\frac{\sin^2n}{n}\le\frac1n.
+\]
+Both bounds tend to zero, so
+\[
+\lim_{n\to\infty}\frac{\sin^2n}{n}=0.
+\]
+
+\subsubsection{Monotone sequences}
+A sequence is increasing if $a_{n+1}\ge a_n$, and decreasing if
+$a_{n+1}\le a_n$. It is strictly increasing or strictly decreasing when the corresponding inequality is strict. Monotonicity can often be checked using $a_{n+1}-a_n$.
+
+\textbf{Example.} For $a_n=(n+2)/(n+3)$,
+\[
+a_{n+1}-a_n
+=\frac{n+3}{n+4}-\frac{n+2}{n+3}
+=\frac{1}{(n+3)(n+4)}>0.
+\]
+Hence, the sequence is strictly increasing.
+
+\subsubsection{Bounded sequences and the monotone convergence theorem}
+A sequence is bounded above if there is an $M$ such that $a_n\le M$ for all $n$, and bounded below if there is an $m$ such that $a_n\ge m$. A sequence is bounded if it is both bounded above and below.
+
+The monotone convergence theorem states that every increasing sequence bounded above converges, and every decreasing sequence bounded below converges.
+
+\textbf{Example.} The sequence $a_n=1-1/(n+2)$ is increasing and bounded above by $1$. Therefore, it converges; in fact, its limit is $1$.
+
+\subsection{Infinite Series}
+
+\subsubsection{Definition and partial sums}
+Given a sequence $\{a_n\}$, the infinite series is
+\[
+\sum_{n=1}^{\infty}a_n=a_1+a_2+a_3+\cdots.
+\]
+Its $N$th partial sum is
+\[
+S_N=\sum_{n=1}^{N}a_n.
+\]
+The series converges to $S$ if $\lim_{N\to\infty}S_N=S$ is finite. Otherwise, it diverges.
+
+\textbf{Example: telescoping series.}
+\[
+\sum_{n=1}^{\infty}\frac{1}{n(n+1)}
+=\sum_{n=1}^{\infty}\left(\frac1n-\frac1{n+1}\right).
+\]
+The partial sums are
+\[
+S_N=1-\frac1{N+1},
+\]
+so the series converges to $1$.
+
+\subsubsection{Geometric series}
+A geometric series has the form
+\[
+a+ar+ar^2+ar^3+\cdots
+=\sum_{n=0}^{\infty}ar^n,
+\]
+where $a$ is the first term and $r$ is the common ratio. It converges if and only if $|r|<1$, in which case
+\[
+\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}.
+\]
+It diverges when $|r|\ge1$.
+
+\textbf{Example.}
+\[
+6+3+\frac32+\frac34+\cdots
+=\frac{6}{1-\frac12}=12.
+\]
+
+A repeating decimal can also be expressed as a geometric series. For example,
+\[
+0.363636\ldots=0.36+0.0036+0.000036+\cdots
+=\frac{0.36}{1-0.01}=\frac4{11}.
+\]
+
+\subsubsection{Algebra of convergent series}
+If $\sum a_n$ and $\sum b_n$ converge, and $c$ is a constant, then
+\[
+\sum_{n=1}^{\infty}(a_n+b_n)
+=\sum_{n=1}^{\infty}a_n+\sum_{n=1}^{\infty}b_n,
+\qquad
+\sum_{n=1}^{\infty}ca_n
+=c\sum_{n=1}^{\infty}a_n.
+\]
+The same linearity rule applies to differences.
+
+\subsection{Convergence and Divergence Tests}
+
+\subsubsection{Divergence test (nth-term test)}
+If
+\[
+\lim_{n\to\infty}a_n\ne0
+\]
+or the limit does not exist, then $\sum a_n$ diverges. If the limit is zero, the test is inconclusive; it does not prove convergence.
+
+\textbf{Example.} Since
+\[
+\lim_{n\to\infty}\frac{3n+1}{2n+5}=\frac32\ne0,
+\]
+the series $\sum_{n=1}^{\infty}(3n+1)/(2n+5)$ diverges.
+
+\subsubsection{Integral test}
+Suppose $f$ is continuous, positive, and decreasing on $[1,\infty)$, and $a_n=f(n)$. Then $\sum_{n=1}^{\infty}a_n$ and $\int_1^\infty f(x)\,dx$ either both converge or both diverge.
+
+\textbf{Example.}
+\[
+\int_1^\infty\frac{1}{x^3}\,dx
+=\lim_{t\to\infty}\left[-\frac{1}{2x^2}\right]_1^t
+=\frac12.
+\]
+Therefore, $\sum_{n=1}^{\infty}1/n^3$ converges by the integral test.
+
+\subsubsection{$p$-series test}
+A $p$-series is
+\[
+\sum_{n=1}^{\infty}\frac1{n^p}.
+\]
+It converges if $p>1$ and diverges if $p\le1$ (for the usual positive $p$ cases considered here). In particular, the harmonic series $\sum 1/n$ diverges.
+
+\subsubsection{Ratio test}
+For a series with terms for which the ratio is defined, let
+\[
+L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|.
+\]
+If $L<1$, the series converges absolutely. If $L>1$ (or the limit is infinite), it diverges. If $L=1$, the test is inconclusive.
+
+\textbf{Example.}
+For $a_n=4^n/n!$,
+\[
+L=\lim_{n\to\infty}
+\frac{4^{n+1}}{(n+1)!}\frac{n!}{4^n}
+=\lim_{n\to\infty}\frac4{n+1}=0.
+\]
+Thus, the series converges absolutely.
+
+\subsubsection{Root test}
+Let
+\[
+L=\lim_{n\to\infty}\sqrt[n]{|a_n|}.
+\]
+If $L<1$, the series converges absolutely; if $L>1$, it diverges; and if $L=1$, the test is inconclusive.
+
+\textbf{Example.}
+For $a_n=(3/5)^n$, the root-test limit is $L=3/5<1$, so the series converges.
+
+\subsubsection{Direct comparison test}
+For nonnegative terms, if $0\le a_n\le b_n$:
+\begin{itemize}
+\item convergence of $\sum b_n$ implies convergence of $\sum a_n$;
+\item divergence of $\sum a_n$ implies divergence of $\sum b_n$.
+\end{itemize}
+
+\textbf{Example.} Since
+\[
+0<\frac1{n^2+4}<\frac1{n^2}
+\]
+and $\sum 1/n^2$ converges, $\sum 1/(n^2+4)$ also converges.
+
+\subsubsection{Limit comparison test}
+Suppose $a_n>0$ and $b_n>0$, and
+\[
+L=\lim_{n\to\infty}\frac{a_n}{b_n}.
+\]
+If $0<L<\infty$, then $\sum a_n$ and $\sum b_n$ either both converge or both diverge.
+
+\textbf{Example.} For $a_n=(2n+3)/(n^3+1)$, choose $b_n=1/n^2$. Then
+\[
+\lim_{n\to\infty}\frac{a_n}{b_n}
+=\lim_{n\to\infty}\frac{2n^3+3n^2}{n^3+1}=2.
+\]
+Since $\sum 1/n^2$ converges, the given series converges.
+
+\subsection{Alternating Series and Absolute Convergence}
+
+\subsubsection{Alternating series}
+An alternating series has terms that alternate in sign, commonly written as
+\[
+\sum_{n=1}^{\infty}(-1)^{n+1}a_n,
+\qquad a_n>0.
+\]
+
+\subsubsection{Alternating series test}
+The alternating series converges if:
+\begin{enumerate}
+\item $a_{n+1}\le a_n$ for all sufficiently large $n$ (the magnitudes are nonincreasing); and
+\item $\lim_{n\to\infty}a_n=0$.
+\end{enumerate}
+
+\textbf{Example.} The series
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n+2}
+\]
+converges because $1/(n+2)$ decreases to zero.
+
+\subsubsection{Absolute and conditional convergence}
+A series $\sum a_n$ is absolutely convergent if
+\[
+\sum_{n=1}^{\infty}|a_n|
+\]
+converges. It is conditionally convergent if $\sum a_n$ converges but $\sum |a_n|$ diverges.
+
+\textbf{Example: absolute convergence.}
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{2^n}
+\]
+is absolutely convergent because $\sum 1/2^n$ is a convergent geometric series.
+
+\textbf{Example: conditional convergence.}
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n
+\]
+converges by the alternating series test, while its absolute-value series $\sum 1/n$ diverges. Hence, it is conditionally convergent.
+
+\subsubsection{Absolute convergence theorem}
+If $\sum |a_n|$ converges, then $\sum a_n$ converges. The converse is not generally true.
+
+\section{Jester and Player Cards}
+\label{S:3}
+\subsection{Instructions}
+
+Each question has six answer choices, labelled
+A, B, C, D, E, and F. Exactly one choice is correct
+for each question, and the other five are incorrect.
+
+During each play, a student selects one answer choice.
+A correct selection earns a score of $1$, while an
+incorrect selection earns a score of $0$.
+
+
+\subsection{Jester Cards}
+
+The jester cards contain the texts A, B, C, D, E and F.
+
+\subsection{Player Cards}
+
+\subsection*{Sequences (1--12)}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=1.2ex]
+
+\item What is $\displaystyle\lim_{n\to\infty}\frac{6n}{2n+5}$?
+\begin{itemize}
+    \item[\textbf{A.}] $0$
+    \item[\textbf{B.}] $1$
+    \item[\textbf{C.}] $2$
+    \item[\textbf{D.}] $3$
+    \item[\textbf{E.}] $6$
+    \item[\textbf{F.}] The limit does not exist
+\end{itemize}
+
+\item Which statement describes the sequence $a_n=(-3)^n$?
+\begin{itemize}
+    \item[\textbf{A.}] It converges to $0$
+    \item[\textbf{B.}] It diverges, but neither to $+\infty$ nor to $-\infty$
+    \item[\textbf{C.}] It diverges to $+\infty$
+    \item[\textbf{D.}] It diverges to $-\infty$
+    \item[\textbf{E.}] It converges to $-3$
+    \item[\textbf{F.}] It converges to $3$
+\end{itemize}
+
+\item Consider $2,\tfrac12,2,\tfrac13,2,\tfrac14,\dots$ (odd terms are $2$; even terms are $\tfrac12,\tfrac13,\tfrac14,\dots$). Which statement is true?
+\begin{itemize}
+    \item[\textbf{A.}] It converges to $0$
+    \item[\textbf{B.}] It converges to $2$
+    \item[\textbf{C.}] It converges to $1$
+    \item[\textbf{D.}] It converges to $\tfrac12$
+    \item[\textbf{E.}] It diverges to $+\infty$
+    \item[\textbf{F.}] It diverges, because the odd and even terms converge to different limits
+\end{itemize}
+
+\item Using $-\frac1{n^2}\le\frac{\cos n}{n^2}\le\frac1{n^2}$ and the Squeezing Theorem, $\displaystyle\lim_{n\to\infty}\frac{\cos n}{n^2}$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $0$
+    \item[\textbf{B.}] $1$
+    \item[\textbf{C.}] $-1$
+    \item[\textbf{D.}] $\infty$
+    \item[\textbf{E.}] It does not exist
+    \item[\textbf{F.}] $\tfrac12$
+\end{itemize}
+
+\item Which of these sequences converges to $0$?
+\begin{itemize}
+    \item[\textbf{A.}] $(-1)^n$
+    \item[\textbf{B.}] $(-1)^n\dfrac{n}{n+1}$
+    \item[\textbf{C.}] $\dfrac{(-1)^n}{3^n}$
+    \item[\textbf{D.}] $(-2)^n$
+    \item[\textbf{E.}] $(-1)^n\dfrac{n+1}{n}$
+    \item[\textbf{F.}] $(-1)^n\,n$
+\end{itemize}
+
+\item The sequence $1,1,3,3,5,5,7,7,\dots$ is:
+\begin{itemize}
+    \item[\textbf{A.}] strictly increasing
+    \item[\textbf{B.}] strictly decreasing
+    \item[\textbf{C.}] decreasing
+    \item[\textbf{D.}] not monotone
+    \item[\textbf{E.}] increasing but not strictly increasing
+    \item[\textbf{F.}] decreasing but not strictly decreasing
+\end{itemize}
+
+\item For $a_n=\dfrac{n}{n+2}$, the difference $a_{n+1}-a_n$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $\dfrac1{(n+2)(n+3)}$
+    \item[\textbf{B.}] $\dfrac2{(n+2)(n+3)}$
+    \item[\textbf{C.}] $\dfrac1{(n+1)(n+2)}$
+    \item[\textbf{D.}] $\dfrac2{(n+1)(n+2)}$
+    \item[\textbf{E.}] $-\dfrac2{(n+2)(n+3)}$
+    \item[\textbf{F.}] $0$
+\end{itemize}
+
+\item For $a_n=\dfrac{5^n}{n!}$ we have $\dfrac{a_{n+1}}{a_n}=\dfrac5{n+1}$. What is the smallest $N$ such that $\dfrac{a_{n+1}}{a_n}<1$ for all $n\ge N$?
+\begin{itemize}
+    \item[\textbf{A.}] $1$
+    \item[\textbf{B.}] $2$
+    \item[\textbf{C.}] $4$
+    \item[\textbf{D.}] $5$
+    \item[\textbf{E.}] $6$
+    \item[\textbf{F.}] $10$
+\end{itemize}
+
+\item Let $f(x)=\dfrac{2x}{x+3}$. Since $f'(x)=\dfrac6{(x+3)^2}>0$ for $x\ge1$, the sequence $a_n=\dfrac{2n}{n+3}$ is:
+\begin{itemize}
+    \item[\textbf{A.}] strictly increasing
+    \item[\textbf{B.}] strictly decreasing
+    \item[\textbf{C.}] increasing but not strictly
+    \item[\textbf{D.}] decreasing but not strictly
+    \item[\textbf{E.}] not monotone
+    \item[\textbf{F.}] constant
+\end{itemize}
+
+\item Which statement is always true?
+\begin{itemize}
+    \item[\textbf{A.}] Every bounded sequence converges
+    \item[\textbf{B.}] Every increasing sequence converges
+    \item[\textbf{C.}] Every decreasing sequence converges
+    \item[\textbf{D.}] Every convergent sequence is increasing
+    \item[\textbf{E.}] Every alternating sequence converges
+    \item[\textbf{F.}] An increasing sequence that is bounded above converges
+\end{itemize}
+
+\item Let $s_n=1+\frac13+\frac1{3^2}+\cdots+\frac1{3^n}$. Then $\displaystyle\lim_{n\to\infty}s_n$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $1$
+    \item[\textbf{B.}] $\tfrac43$
+    \item[\textbf{C.}] $\tfrac32$
+    \item[\textbf{D.}] $2$
+    \item[\textbf{E.}] $3$
+    \item[\textbf{F.}] The sequence diverges
+\end{itemize}
+
+\item By the corollary to the ratio test, $\displaystyle\lim_{n\to\infty}\frac{3^n}{n!}$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $3$
+    \item[\textbf{B.}] $1$
+    \item[\textbf{C.}] $\infty$
+    \item[\textbf{D.}] $\tfrac13$
+    \item[\textbf{E.}] $0$
+    \item[\textbf{F.}] It does not exist
+\end{itemize}
+
+\end{enumerate}
+
+\subsection*{Series basics: geometric, telescoping, divergence, integral and $p$-series (13--24)}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=1.2ex, resume]
+
+\item A series has partial sums $s_1=2,\ s_2=0,\ s_3=2,\ s_4=0,\dots$ The series:
+\begin{itemize}
+    \item[\textbf{A.}] converges to $0$
+    \item[\textbf{B.}] converges to $2$
+    \item[\textbf{C.}] converges to $1$
+    \item[\textbf{D.}] diverges to $+\infty$
+    \item[\textbf{E.}] converges to $-2$
+    \item[\textbf{F.}] diverges, because its sequence of partial sums diverges
+\end{itemize}
+
+\item The sum of $\displaystyle\sum_{k=1}^\infty\frac1{k(k+2)}$ is (use $\frac1{k(k+2)}=\frac12\bigl(\frac1k-\frac1{k+2}\bigr)$):
+\begin{itemize}
+    \item[\textbf{A.}] $\tfrac34$
+    \item[\textbf{B.}] $1$
+    \item[\textbf{C.}] $\tfrac12$
+    \item[\textbf{D.}] $\tfrac32$
+    \item[\textbf{E.}] $\tfrac14$
+    \item[\textbf{F.}] The series diverges
+\end{itemize}
+
+\item The sum of $\displaystyle\sum_{k=0}^\infty3\Bigl(\frac25\Bigr)^k$ is:
+\begin{itemize}
+    \item[\textbf{A.}] $3$
+    \item[\textbf{B.}] $2$
+    \item[\textbf{C.}] $\tfrac{15}{7}$
+    \item[\textbf{D.}] $5$
+    \item[\textbf{E.}] $15$
+    \item[\textbf{F.}] The series diverges
+\end{itemize}
+
+\item The repeating decimal $0.272727\ldots$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $\tfrac{27}{100}$
+    \item[\textbf{B.}] $\tfrac3{11}$
+    \item[\textbf{C.}] $\tfrac1{37}$
+    \item[\textbf{D.}] $\tfrac9{25}$
+    \item[\textbf{E.}] $\tfrac27$
+    \item[\textbf{F.}] $\tfrac3{10}$
+\end{itemize}
+
+\item The sum of $\displaystyle\sum_{k=1}^\infty4^k\,7^{1-k}$ is:
+\begin{itemize}
+    \item[\textbf{A.}] $4$
+    \item[\textbf{B.}] $7$
+    \item[\textbf{C.}] $\tfrac{28}{11}$
+    \item[\textbf{D.}] $\tfrac{12}7$
+    \item[\textbf{E.}] $\tfrac{28}3$
+    \item[\textbf{F.}] The series diverges
+\end{itemize}
+
+\item The geometric series $\displaystyle\sum_{k=0}^\infty\Bigl(\frac x3\Bigr)^k$ converges exactly when:
+\begin{itemize}
+    \item[\textbf{A.}] $|x|<1$
+    \item[\textbf{B.}] $|x|\le3$
+    \item[\textbf{C.}] $|x|<3$
+    \item[\textbf{D.}] $x>3$
+    \item[\textbf{E.}] $x<-3$
+    \item[\textbf{F.}] for all real $x$
+\end{itemize}
+
+\item If $\sum u_k=4$ and $\sum v_k=1$ (both convergent), then $\sum(2u_k-3v_k)$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $5$
+    \item[\textbf{B.}] $11$
+    \item[\textbf{C.}] $3$
+    \item[\textbf{D.}] $7$
+    \item[\textbf{E.}] $2$
+    \item[\textbf{F.}] $14$
+\end{itemize}
+
+\item Which series can be shown to diverge by the divergence test (Test~1)?
+\begin{itemize}
+    \item[\textbf{A.}] $\sum\dfrac1{k^2}$
+    \item[\textbf{B.}] $\sum\dfrac1k$
+    \item[\textbf{C.}] $\sum\dfrac1{k!}$
+    \item[\textbf{D.}] $\sum\dfrac{(-1)^{k+1}}k$
+    \item[\textbf{E.}] $\sum\dfrac1{2^k}$
+    \item[\textbf{F.}] $\sum\dfrac{2k}{3k+1}$
+\end{itemize}
+
+\item For $\sum\dfrac{n!}{20^n}$ we have $\dfrac{u_{n+1}}{u_n}=\dfrac{n+1}{20}$. The smallest $N$ with $\dfrac{u_{n+1}}{u_n}\ge1$ for all $n\ge N$ is:
+\begin{itemize}
+    \item[\textbf{A.}] $20$
+    \item[\textbf{B.}] $19$
+    \item[\textbf{C.}] $21$
+    \item[\textbf{D.}] $1$
+    \item[\textbf{E.}] $10$
+    \item[\textbf{F.}] $40$
+\end{itemize}
+
+\item In applying the integral test to $\sum\dfrac1{k^3}$, the value of $\displaystyle\int_1^\infty x^{-3}\,dx$ is:
+\begin{itemize}
+    \item[\textbf{A.}] $1$
+    \item[\textbf{B.}] $3$
+    \item[\textbf{C.}] $\tfrac13$
+    \item[\textbf{D.}] $\tfrac12$
+    \item[\textbf{E.}] $2$
+    \item[\textbf{F.}] The integral diverges
+\end{itemize}
+
+\item Which of the following series converges?
+\begin{itemize}
+    \item[\textbf{A.}] $\sum\dfrac1{\sqrt k}$
+    \item[\textbf{B.}] $\sum\dfrac1k$
+    \item[\textbf{C.}] $\sum\dfrac1{k^{3/2}}$
+    \item[\textbf{D.}] $\sum\dfrac1{\sqrt[3]{k}}$
+    \item[\textbf{E.}] $\sum\dfrac1{k^{0.9}}$
+    \item[\textbf{F.}] $\sum\dfrac1{k^{1/5}}$
+\end{itemize}
+
+\item Using the integral test on $\displaystyle\sum_{k=1}^\infty\frac1{2k+1}$, the correct conclusion is:
+\begin{itemize}
+    \item[\textbf{A.}] converges, because $u_k\to0$
+    \item[\textbf{B.}] converges, because $\int_1^\infty\frac{dx}{2x+1}=\ln3$
+    \item[\textbf{C.}] converges, because it is a $p$-series with $p=2$
+    \item[\textbf{D.}] converges, by the alternating series test
+    \item[\textbf{E.}] diverges, because $\int_1^\infty\frac{dx}{2x+1}$ diverges
+    \item[\textbf{F.}] diverges, because the ratio test gives limit $2$
+\end{itemize}
+
+\end{enumerate}
+
+\subsection*{Ratio, root, comparison and limit comparison tests (25--36)}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=1.2ex, resume]
+
+\item For $\sum\dfrac{k^2}{3^k}$, the ratio-test limit $\rho=\lim\dfrac{u_{k+1}}{u_k}$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $3$
+    \item[\textbf{B.}] $1$
+    \item[\textbf{C.}] $0$
+    \item[\textbf{D.}] $\tfrac13$
+    \item[\textbf{E.}] $\tfrac19$
+    \item[\textbf{F.}] $\infty$
+\end{itemize}
+
+\item The ratio test applied to $\sum\dfrac{3^k}{k^2}$ gives:
+\begin{itemize}
+    \item[\textbf{A.}] converges, $\rho=\tfrac13$
+    \item[\textbf{B.}] converges, $\rho=0$
+    \item[\textbf{C.}] inconclusive, $\rho=1$
+    \item[\textbf{D.}] converges, $\rho=3$
+    \item[\textbf{E.}] inconclusive, $\rho=3$
+    \item[\textbf{F.}] diverges, since $\rho=3>1$
+\end{itemize}
+
+\item For which series is the ratio test inconclusive ($\rho=1$)?
+\begin{itemize}
+    \item[\textbf{A.}] $\sum\dfrac1{k^2+1}$
+    \item[\textbf{B.}] $\sum\dfrac1{2^k}$
+    \item[\textbf{C.}] $\sum\dfrac1{k!}$
+    \item[\textbf{D.}] $\sum\dfrac k{3^k}$
+    \item[\textbf{E.}] $\sum\dfrac{3^k}{k!}$
+    \item[\textbf{F.}] $\sum2^k$
+\end{itemize}
+
+\item The root test applied to $\displaystyle\sum\Bigl(\frac{3k+1}{2k+5}\Bigr)^k$ gives:
+\begin{itemize}
+    \item[\textbf{A.}] converges, $\rho=\tfrac23$
+    \item[\textbf{B.}] diverges, $\rho=\tfrac32$
+    \item[\textbf{C.}] converges, $\rho=\tfrac32$
+    \item[\textbf{D.}] inconclusive, $\rho=1$
+    \item[\textbf{E.}] converges, $\rho=0$
+    \item[\textbf{F.}] diverges, $\rho=0$
+\end{itemize}
+
+\item The root test applied to $\displaystyle\sum\Bigl(\frac{k}{3k+1}\Bigr)^k$ gives:
+\begin{itemize}
+    \item[\textbf{A.}] diverges, $\rho=3$
+    \item[\textbf{B.}] diverges, $\rho=\tfrac13$
+    \item[\textbf{C.}] inconclusive, $\rho=1$
+    \item[\textbf{D.}] converges, $\rho=3$
+    \item[\textbf{E.}] converges, $\rho=\tfrac13$
+    \item[\textbf{F.}] converges, $\rho=0$
+\end{itemize}
+
+\item To prove that $\sum\dfrac1{k^2+4}$ converges with the comparison test, which ``bigger'' series should be used?
+\begin{itemize}
+    \item[\textbf{A.}] $\sum\dfrac1k$
+    \item[\textbf{B.}] $\sum\dfrac1{\sqrt k}$
+    \item[\textbf{C.}] $\sum\dfrac1{k^2}$
+    \item[\textbf{D.}] $\sum\dfrac1{k+4}$
+    \item[\textbf{E.}] $\sum\dfrac1{k^3}$
+    \item[\textbf{F.}] $\sum\dfrac1{2^k}$
+\end{itemize}
+
+\item Concerning $\displaystyle\sum_{k=1}^\infty\frac1{\sqrt k+3}$:
+\begin{itemize}
+    \item[\textbf{A.}] it converges by comparison with $\sum\frac1{k^2}$
+    \item[\textbf{B.}] it diverges, since $\frac1{\sqrt k+3}\ge\frac14\cdot\frac1{\sqrt k}$ and $\sum\frac1{\sqrt k}$ diverges
+    \item[\textbf{C.}] it converges, since its terms tend to $0$
+    \item[\textbf{D.}] it converges, since it is a $p$-series with $p=\tfrac12$
+    \item[\textbf{E.}] it diverges, since $\lim u_k\neq0$
+    \item[\textbf{F.}] it converges, by the ratio test
+\end{itemize}
+
+\item Concerning $\displaystyle\sum\frac{2k+1}{k^3+k+2}$:
+\begin{itemize}
+    \item[\textbf{A.}] converges: limit comparison with $\sum\frac1{k^2}$ gives the finite limit $2$
+    \item[\textbf{B.}] diverges: limit comparison with $\sum\frac1k$
+    \item[\textbf{C.}] converges: limit comparison with $\sum\frac1{k^3}$
+    \item[\textbf{D.}] diverges: limit comparison with $\sum\frac1{\sqrt k}$
+    \item[\textbf{E.}] diverges: limit comparison with $\sum\frac1{k^2}$ gives $2$
+    \item[\textbf{F.}] converges, because the terms alternate
+\end{itemize}
+
+\item Concerning $\displaystyle\sum\frac{3k^2+1}{k^3+2k}$:
+\begin{itemize}
+    \item[\textbf{A.}] converges: limit comparison with $\sum\frac1{k^2}$ gives $3$
+    \item[\textbf{B.}] converges: it is a $p$-series with $p=3$
+    \item[\textbf{C.}] converges, by the ratio test
+    \item[\textbf{D.}] converges: limit comparison with $\sum\frac1{k^2}$ gives $+\infty$
+    \item[\textbf{E.}] converges, because its terms tend to $0$
+    \item[\textbf{F.}] diverges: limit comparison with $\sum\frac1k$ gives $3\ne0$
+\end{itemize}
+
+\item For $u_k=\dfrac{4k^2+k}{k^4+3}$ and $v_k=\dfrac1{k^2}$, $\displaystyle\lim_{k\to\infty}\frac{u_k}{v_k}$ equals:
+\begin{itemize}
+    \item[\textbf{A.}] $0$
+    \item[\textbf{B.}] $1$
+    \item[\textbf{C.}] $2$
+    \item[\textbf{D.}] $4$
+    \item[\textbf{E.}] $\tfrac14$
+    \item[\textbf{F.}] $\infty$
+\end{itemize}
+
+\item Let $\sum u_n$ and $\sum v_n$ have positive terms with $u_n\le v_n$ for all $n$. Which conclusion is valid?
+\begin{itemize}
+    \item[\textbf{A.}] If $\sum u_n$ converges then $\sum v_n$ converges
+    \item[\textbf{B.}] If $\sum v_n$ diverges then $\sum u_n$ diverges
+    \item[\textbf{C.}] If $\sum v_n$ converges then $\sum u_n$ converges
+    \item[\textbf{D.}] $\sum u_n$ always converges
+    \item[\textbf{E.}] If $\sum u_n$ converges then $\sum v_n$ diverges
+    \item[\textbf{F.}] If $\sum v_n$ converges then $\sum u_n$ diverges
+\end{itemize}
+
+\item By the informal principles (drop constants and non-leading polynomial terms), $\displaystyle\sum\frac{5k^2+2k}{k^4+7}$ behaves like the series with general term:
+\begin{itemize}
+    \item[\textbf{A.}] $\dfrac5k$
+    \item[\textbf{B.}] $\dfrac1k$
+    \item[\textbf{C.}] $\dfrac5{k^3}$
+    \item[\textbf{D.}] $\dfrac7{k^4}$
+    \item[\textbf{E.}] $\dfrac5{k^2}$
+    \item[\textbf{F.}] $\dfrac2{k^3}$
+\end{itemize}
+
+\end{enumerate}
+
+\subsection*{Alternating series, absolute and conditional convergence (37--48)}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=1.2ex, resume]
+
+\item Which series converges by the alternating series test?
+\begin{itemize}
+    \item[\textbf{A.}] $\sum(-1)^k$
+    \item[\textbf{B.}] $\sum(-1)^k\dfrac k{k+1}$
+    \item[\textbf{C.}] $\sum(-1)^k\cdot2$
+    \item[\textbf{D.}] $\sum(-1)^k\,k$
+    \item[\textbf{E.}] $\sum(-1)^k\bigl(1+\tfrac1k\bigr)$
+    \item[\textbf{F.}] $\sum\dfrac{(-1)^{k+1}}{k+4}$
+\end{itemize}
+
+\item Concerning $\displaystyle\sum(-1)^{k+1}\frac{k}{2k+1}$:
+\begin{itemize}
+    \item[\textbf{A.}] converges, by the alternating series test
+    \item[\textbf{B.}] diverges, because $\lim a_k=\tfrac12\ne0$
+    \item[\textbf{C.}] converges absolutely
+    \item[\textbf{D.}] converges conditionally
+    \item[\textbf{E.}] diverges, because $a_k$ is not decreasing
+    \item[\textbf{F.}] converges to $\tfrac12$
+\end{itemize}
+
+\item Concerning $\displaystyle\sum(-1)^{k+1}\frac{k}{k^2+1}$ (here $a_k=\frac k{k^2+1}$ is decreasing and tends to $0$):
+\begin{itemize}
+    \item[\textbf{A.}] converges conditionally
+    \item[\textbf{B.}] converges absolutely
+    \item[\textbf{C.}] diverges, because $\lim a_k\ne0$
+    \item[\textbf{D.}] diverges, because $a_k$ is not decreasing
+    \item[\textbf{E.}] diverges, by the ratio test
+    \item[\textbf{F.}] converges to $0$
+\end{itemize}
+
+\item The series $\displaystyle\sum\frac{(-1)^k}{k^{3/2}}$ is:
+\begin{itemize}
+    \item[\textbf{A.}] conditionally convergent
+    \item[\textbf{B.}] divergent
+    \item[\textbf{C.}] divergent, because it alternates
+    \item[\textbf{D.}] absolutely convergent
+    \item[\textbf{E.}] neither convergent nor divergent
+    \item[\textbf{F.}] convergent with sum $-1$
+\end{itemize}
+
+\item The series $\displaystyle\sum\frac{(-1)^{k+1}}{\sqrt k}$ is:
+\begin{itemize}
+    \item[\textbf{A.}] absolutely convergent
+    \item[\textbf{B.}] divergent by the divergence test
+    \item[\textbf{C.}] divergent, since it is a $p$-series
+    \item[\textbf{D.}] absolutely convergent, since $u_k\to0$
+    \item[\textbf{E.}] conditionally convergent
+    \item[\textbf{F.}] divergent, because $a_k$ is not decreasing
+\end{itemize}
+
+\item A series $\sum u_n$ is conditionally convergent if:
+\begin{itemize}
+    \item[\textbf{A.}] $\sum u_n$ diverges but $\sum|u_n|$ converges
+    \item[\textbf{B.}] both $\sum u_n$ and $\sum|u_n|$ diverge
+    \item[\textbf{C.}] $\sum u_n$ converges but $\sum|u_n|$ diverges
+    \item[\textbf{D.}] both $\sum u_n$ and $\sum|u_n|$ converge
+    \item[\textbf{E.}] the sum of $\sum u_n$ equals $0$
+    \item[\textbf{F.}] the terms $u_n$ alternate in sign
+\end{itemize}
+
+\item Concerning $\displaystyle\sum\frac{\sin k}{k^3}$:
+\begin{itemize}
+    \item[\textbf{A.}] converges absolutely, because $\bigl|\frac{\sin k}{k^3}\bigr|\le\frac1{k^3}$
+    \item[\textbf{B.}] converges conditionally, because the signs vary
+    \item[\textbf{C.}] diverges, because $\lim\sin k$ does not exist
+    \item[\textbf{D.}] diverges, because the series is not alternating
+    \item[\textbf{E.}] converges to $\sin1$
+    \item[\textbf{F.}] diverges, by the ratio test with $\rho=1$
+\end{itemize}
+
+\item Concerning $1-\frac13-\frac1{3^2}+\frac1{3^3}+\frac1{3^4}-\frac1{3^5}-\cdots$ (signs alternate in pairs):
+\begin{itemize}
+    \item[\textbf{A.}] diverges, because it is not alternating
+    \item[\textbf{B.}] converges conditionally
+    \item[\textbf{C.}] diverges, because the ratio of absolute values is $3$
+    \item[\textbf{D.}] diverges, because the signs do not alternate every term
+    \item[\textbf{E.}] converges, by the alternating series test
+    \item[\textbf{F.}] converges absolutely, since the series of absolute values is geometric with $r=\tfrac13$
+\end{itemize}
+
+\item The sum of $\displaystyle\sum_{k=0}^\infty\Bigl(-\frac12\Bigr)^k$ is:
+\begin{itemize}
+    \item[\textbf{A.}] $2$
+    \item[\textbf{B.}] $\tfrac13$
+    \item[\textbf{C.}] $\tfrac32$
+    \item[\textbf{D.}] $\tfrac23$
+    \item[\textbf{E.}] $-\tfrac23$
+    \item[\textbf{F.}] The series diverges
+\end{itemize}
+
+\item An alternating series $\sum(-1)^ka_k$ ($a_k>0$) violates condition~2 of the alternating series test ($\lim a_k\ne0$). Then the series:
+\begin{itemize}
+    \item[\textbf{A.}] may converge or diverge
+    \item[\textbf{B.}] must diverge, by the divergence test
+    \item[\textbf{C.}] converges conditionally
+    \item[\textbf{D.}] converges absolutely
+    \item[\textbf{E.}] converges to $0$
+    \item[\textbf{F.}] cannot be tested at all
+\end{itemize}
+
+\item If $\sum|u_n|$ converges, then:
+\begin{itemize}
+    \item[\textbf{A.}] $\sum u_n$ diverges
+    \item[\textbf{B.}] $\sum u_n$ may diverge
+    \item[\textbf{C.}] $\sum u_n$ converges
+    \item[\textbf{D.}] $\sum u_n$ converges only conditionally
+    \item[\textbf{E.}] $\sum u_n$ has sum $0$
+    \item[\textbf{F.}] $\sum u_n^2$ diverges
+\end{itemize}
+
+\item The series $\displaystyle\sum\frac{(-1)^{k+1}}{3k-1}$ is:
+\begin{itemize}
+    \item[\textbf{A.}] absolutely convergent
+    \item[\textbf{B.}] divergent
+    \item[\textbf{C.}] absolutely convergent, since its terms tend to $0$
+    \item[\textbf{D.}] divergent, because $a_k$ is not decreasing
+    \item[\textbf{E.}] conditionally convergent
+    \item[\textbf{F.}] convergent with sum $\tfrac12$
+\end{itemize}
+
+\end{enumerate}
+
+\newpage
+% =====================================================================
+\section{Answer Key}
+% =====================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c||c|c||c|c||c|c|}
+\hline
+\textbf{Q}&\textbf{Ans}&\textbf{Q}&\textbf{Ans}&\textbf{Q}&\textbf{Ans}&\textbf{Q}&\textbf{Ans}\\\hline
+1&D&13&F&25&D&37&F\\
+2&B&14&A&26&F&38&B\\
+3&F&15&D&27&A&39&A\\
+4&A&16&B&28&B&40&D\\
+5&C&17&E&29&E&41&E\\
+6&E&18&C&30&C&42&C\\
+7&B&19&A&31&B&43&A\\
+8&D&20&F&32&A&44&F\\
+9&A&21&B&33&F&45&D\\
+10&F&22&D&34&D&46&B\\
+11&C&23&C&35&C&47&C\\
+12&E&24&E&36&E&48&E\\\hline
+\end{tabular}
+\end{center}
+
+\noindent
+{\bf    Scoring rule:}
+\[
+\text{Score}=
+\begin{cases}
+1, & \text{if the selected choice is correct},\\
+0, & \text{if the selected choice is incorrect}.
+\end{cases}
+\]
+\printbibliography
+\end{document}
